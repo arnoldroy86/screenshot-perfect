@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowDownRight, ArrowUpRight, Menu, X } from "lucide-react";
 
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { contactEmail, openAssistantEvent, siteLinks } from "@/lib/portfolio-data";
 
@@ -80,6 +81,7 @@ export function SiteHeader() {
             <span aria-hidden="true" />
             Open to work
           </span>
+          <ThemeToggle />
           <Button asChild variant="outline" size="sm">
             <Link to="/contact">
               Let’s build <ArrowUpRight aria-hidden="true" />
@@ -92,6 +94,7 @@ export function SiteHeader() {
             <span aria-hidden="true" />
             Open to work
           </span>
+          <ThemeToggle />
           <Button
             variant="outline"
             size="icon"
