@@ -3,10 +3,19 @@ import { ArrowUpRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import type { PortfolioProject } from "@/lib/portfolio-data";
+import { cn } from "@/lib/utils";
 
-export function ProjectCard({ project }: { project: PortfolioProject }) {
+export function ProjectCard({
+  project,
+  layout = "vertical",
+}: {
+  project: PortfolioProject;
+  layout?: "vertical" | "horizontal";
+}) {
+  const isHorizontal = layout === "horizontal";
+
   return (
-    <article className="project-card group">
+    <article className={cn("project-card group", isHorizontal && "project-card-horizontal")}>
       <Link
         to="/projects/$slug"
         params={{ slug: project.slug }}
@@ -19,7 +28,6 @@ export function ProjectCard({ project }: { project: PortfolioProject }) {
           alt={project.coverAlt}
           loading="lazy"
         />
-        <span className="project-card-status">{project.status}</span>
       </Link>
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <div className="mb-3 flex flex-wrap gap-2">
@@ -38,7 +46,11 @@ export function ProjectCard({ project }: { project: PortfolioProject }) {
             </span>
           ))}
         </div>
-        <Button asChild variant="outline" className="mt-6 w-full justify-between">
+        <Button
+          asChild
+          variant="outline"
+          className={cn("mt-6 w-full justify-between", isHorizontal && "md:w-fit md:gap-3")}
+        >
           <Link to="/projects/$slug" params={{ slug: project.slug }}>
             View project details <ArrowUpRight aria-hidden="true" />
           </Link>

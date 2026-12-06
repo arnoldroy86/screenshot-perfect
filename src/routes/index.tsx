@@ -259,9 +259,9 @@ function Index() {
               title="Portfolio demonstrations of what I can build."
               detail="Each project is a demonstration or work in progress until verified."
             />
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {projects.slice(0, 3).map((project) => (
-                <ProjectCard key={project.slug} project={project} />
+            <div className="grid gap-6">
+              {projects.slice(0, 4).map((project) => (
+                <ProjectCard key={project.slug} project={project} layout="horizontal" />
               ))}
             </div>
             <Button asChild size="lg" className="mt-8">
