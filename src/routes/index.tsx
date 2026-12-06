@@ -195,7 +195,12 @@ function Index() {
               detail="Building AI-powered backend systems, intelligent workflows, and end-to-end API automations for businesses."
             />
             <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr]">
-              <div className="timeline">
+              <div
+                className="timeline timeline-scroll"
+                tabIndex={0}
+                role="region"
+                aria-label="Professional experience, scrollable"
+              >
                 {experience.map((job) => (
                   <article key={`${job.role}-${job.company}`} className="timeline-item surface-card">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">

@@ -735,3 +735,5 @@
     transition: none;
   }
 }
+
+.timeline-scroll { max-height: 26rem; overflow-y: auto; padding-right: 1rem; scrollbar-width: thin; scrollbar-color: var(--color-primary) transparent; }
