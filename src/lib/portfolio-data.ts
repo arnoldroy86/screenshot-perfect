@@ -1,0 +1,395 @@
+export const contactEmail = "opiyoarnold@gmail.com";
+export const openAssistantEvent = "portfolio:open-assistant";
+
+export type ProjectCategory =
+  | "AI Agents"
+  | "n8n & Automation"
+  | "API Integrations"
+  | "Business Solutions"
+  | "AI Chatbots";
+
+export interface PortfolioProject {
+  slug: string;
+  title: string;
+  category: ProjectCategory[];
+  summary: string;
+  description: string;
+  technologies: string[];
+  cover: string;
+  coverAlt: string;
+  status: "Portfolio demonstration";
+  problem: string;
+  solution: string;
+  architecture: { label: string; detail: string }[];
+  workflow: string[];
+  benefits: string[];
+}
+
+export const projectCategories: ("All" | ProjectCategory)[] = [
+  "All",
+  "AI Agents",
+  "n8n & Automation",
+  "API Integrations",
+  "Business Solutions",
+  "AI Chatbots",
+];
+
+export const projects: PortfolioProject[] = [
+  {
+    slug: "whatsapp-ai-agent",
+    title: "AI WhatsApp Customer Support Agent",
+    category: ["AI Agents", "n8n & Automation", "AI Chatbots"],
+    summary:
+      "A WhatsApp assistant that answers common questions, finds relevant information, and routes complex requests to a person.",
+    description:
+      "A portfolio demonstration of a customer support workflow that combines conversational AI with a controlled escalation path.",
+    technologies: ["n8n", "OpenAI API", "WhatsApp Business API", "Webhooks"],
+    cover: "/images/projects/whatsapp-support-agent.png",
+    coverAlt: "Illustrated WhatsApp customer support workflow with connected AI steps",
+    status: "Portfolio demonstration",
+    problem:
+      "Teams can spend a large part of the day repeating the same answers while important or unusual requests wait in the queue.",
+    solution:
+      "A conversational assistant can handle routine questions from approved information and hand off sensitive or unclear requests to a human.",
+    architecture: [
+      { label: "WhatsApp", detail: "Customer message" },
+      { label: "n8n", detail: "Routing and rules" },
+      { label: "AI agent", detail: "Grounded response" },
+      { label: "Human", detail: "Escalation when needed" },
+    ],
+    workflow: [
+      "Receive the customer message through a WhatsApp webhook.",
+      "Classify the request and retrieve relevant approved business information.",
+      "Draft a concise answer and send it back through WhatsApp.",
+      "Route uncertain or sensitive conversations to a support team member.",
+    ],
+    benefits: [
+      "Faster replies to repeat questions",
+      "A clear path to human support",
+      "Consistent answers based on approved information",
+    ],
+  },
+  {
+    slug: "lead-generation-automation",
+    title: "AI Lead Generation and CRM Automation",
+    category: ["n8n & Automation", "API Integrations", "Business Solutions"],
+    summary:
+      "A workflow concept for capturing leads, enriching details, qualifying prospects, and updating a CRM automatically.",
+    description:
+      "A portfolio demonstration for reducing manual data entry between lead forms, enrichment tools, spreadsheets, and a CRM.",
+    technologies: ["n8n", "OpenAI API", "Google Sheets", "CRM APIs"],
+    cover: "/images/projects/lead-crm-automation.png",
+    coverAlt: "Lead records moving through an automated CRM qualification pipeline",
+    status: "Portfolio demonstration",
+    problem:
+      "Lead details often arrive across multiple channels and need to be cleaned, qualified, and entered by hand.",
+    solution:
+      "A connected workflow can normalize incoming data, apply qualification rules, and create a reviewable CRM record.",
+    architecture: [
+      { label: "Lead source", detail: "Form or sheet" },
+      { label: "n8n", detail: "Validate and enrich" },
+      { label: "AI", detail: "Qualification summary" },
+      { label: "CRM", detail: "Create or update record" },
+    ],
+    workflow: [
+      "Capture a new lead and check that required fields are present.",
+      "Normalize company and contact details, then remove duplicates.",
+      "Apply qualification criteria and prepare a concise handoff summary.",
+      "Update the CRM and flag records that need human review.",
+    ],
+    benefits: [
+      "Cleaner lead records",
+      "Less repetitive copying between tools",
+      "A consistent qualification handoff",
+    ],
+  },
+  {
+    slug: "ai-voice-receptionist",
+    title: "AI Voice Receptionist",
+    category: ["AI Agents", "AI Chatbots", "Business Solutions"],
+    summary:
+      "A voice-agent concept for answering routine enquiries, collecting caller details, and helping with appointment requests.",
+    description:
+      "A portfolio demonstration of a voice-first reception flow with clear limits and a handoff for requests that need a person.",
+    technologies: ["AI Voice", "LLMs", "APIs", "Webhooks"],
+    cover: "/images/projects/voice-receptionist.png",
+    coverAlt: "Voice receptionist concept connecting a caller to an AI workflow",
+    status: "Portfolio demonstration",
+    problem:
+      "Calls can arrive while a small team is busy, making it difficult to capture every enquiry and appointment request.",
+    solution:
+      "A voice assistant can collect basic details, answer approved questions, and pass callers to a person when context is missing.",
+    architecture: [
+      { label: "Caller", detail: "Voice request" },
+      { label: "Voice layer", detail: "Speech in and out" },
+      { label: "AI agent", detail: "Intent and response" },
+      { label: "Business tools", detail: "Booking or handoff" },
+    ],
+    workflow: [
+      "Welcome the caller and identify the reason for the call.",
+      "Answer from approved information or collect contact details.",
+      "Check the connected booking flow when the caller requests an appointment.",
+      "Transfer or flag anything outside the assistant's scope.",
+    ],
+    benefits: [
+      "A consistent first response",
+      "Structured enquiry details",
+      "Clear boundaries between automation and human support",
+    ],
+  },
+  {
+    slug: "appointment-booking-agent",
+    title: "AI Appointment Booking Agent",
+    category: ["AI Agents", "n8n & Automation", "API Integrations"],
+    summary:
+      "A booking assistant concept that checks availability, understands requests, and creates calendar events with confirmation.",
+    description:
+      "A portfolio demonstration for coordinating customer requests with a calendar while keeping confirmation and error handling explicit.",
+    technologies: ["n8n", "Google Calendar API", "OpenAI API", "REST APIs"],
+    cover: "/images/projects/appointment-booking.png",
+    coverAlt: "Calendar availability and appointment request connected by an automation flow",
+    status: "Portfolio demonstration",
+    problem:
+      "Booking conversations can involve several messages to clarify the service, time, and availability before a calendar is updated.",
+    solution:
+      "An agent can collect the required details, check available slots, and ask for confirmation before creating a booking.",
+    architecture: [
+      { label: "Customer", detail: "Booking request" },
+      { label: "AI agent", detail: "Collect details" },
+      { label: "Calendar API", detail: "Check availability" },
+      { label: "Confirmation", detail: "Create event" },
+    ],
+    workflow: [
+      "Collect the requested service, date range, and contact details.",
+      "Query available calendar slots and present suitable options.",
+      "Confirm the selected slot with the customer before writing the event.",
+      "Create the booking and send a confirmation with next steps.",
+    ],
+    benefits: [
+      "Fewer manual availability checks",
+      "Bookings created only after confirmation",
+      "A traceable path for errors and rescheduling",
+    ],
+  },
+  {
+    slug: "email-automation",
+    title: "AI Email Management and Response Automation",
+    category: ["AI Agents", "n8n & Automation", "Business Solutions"],
+    summary:
+      "An email assistant concept that sorts incoming messages, identifies requests, and prepares suggested replies for review.",
+    description:
+      "A portfolio demonstration for triaging routine email while keeping a person in control of messages that need approval.",
+    technologies: ["Gmail API", "OpenAI API", "n8n"],
+    cover: "/images/projects/email-management.png",
+    coverAlt: "Email messages being categorized and routed through an AI-assisted workflow",
+    status: "Portfolio demonstration",
+    problem:
+      "Shared inboxes can mix urgent requests, routine questions, and administrative messages that all require manual sorting.",
+    solution:
+      "A workflow can classify each email, summarize the request, and prepare a draft response for a team member to review.",
+    architecture: [
+      { label: "Gmail", detail: "Incoming email" },
+      { label: "n8n", detail: "Filter and route" },
+      { label: "AI", detail: "Classify and draft" },
+      { label: "Team", detail: "Review and send" },
+    ],
+    workflow: [
+      "Read a new message and exclude automated or irrelevant mail.",
+      "Classify the request and extract key details.",
+      "Draft a response using approved information and attach a short summary.",
+      "Leave sending to a human reviewer unless a safe rule is explicitly configured.",
+    ],
+    benefits: [
+      "A more organized inbox",
+      "Drafts that are ready for review",
+      "Human approval for customer-facing replies",
+    ],
+  },
+  {
+    slug: "business-reporting-agent",
+    title: "AI Business Reporting Assistant",
+    category: ["AI Agents", "API Integrations", "Business Solutions"],
+    summary:
+      "A reporting assistant concept that gathers business data and turns selected metrics into a concise, scheduled summary.",
+    description:
+      "A portfolio demonstration for helping a team review business data in plain language without inventing performance results.",
+    technologies: ["Python", "OpenAI API", "Google Sheets", "APIs"],
+    cover: "/images/projects/business-reporting.png",
+    coverAlt: "Business metrics and a reporting summary connected to an analytics workflow",
+    status: "Portfolio demonstration",
+    problem:
+      "Preparing recurring reports can require collecting data from several tools and manually explaining what changed.",
+    solution:
+      "A reporting workflow can gather authorized metrics, calculate summaries, and draft a plain-language report for review.",
+    architecture: [
+      { label: "Data sources", detail: "Sheets and APIs" },
+      { label: "Python", detail: "Validate metrics" },
+      { label: "AI", detail: "Draft narrative" },
+      { label: "Report", detail: "Review and share" },
+    ],
+    workflow: [
+      "Collect only the selected metrics from approved sources.",
+      "Validate ranges and calculate comparisons before summarizing.",
+      "Draft a short report grounded in the calculated data.",
+      "Flag missing or unusual data for human review before sharing.",
+    ],
+    benefits: [
+      "A repeatable reporting process",
+      "Clear explanations tied to real data",
+      "Fewer manual collection steps",
+    ],
+  },
+  {
+    slug: "ecommerce-automation",
+    title: "AI E-commerce Order Management Agent",
+    category: ["AI Agents", "n8n & Automation", "API Integrations"],
+    summary:
+      "An order-support concept that checks order information, updates records, and sends clear status notifications.",
+    description:
+      "A portfolio demonstration for connecting order questions with verified order data and customer notifications.",
+    technologies: ["n8n", "WhatsApp", "REST APIs", "OpenAI API"],
+    cover: "/images/projects/ecommerce-orders.png",
+    coverAlt: "E-commerce order status moving through connected inventory and notification steps",
+    status: "Portfolio demonstration",
+    problem:
+      "Customers often need a quick answer about order status, while teams repeat lookups across storefront and messaging tools.",
+    solution:
+      "A workflow can verify an order against the source system, answer within set boundaries, and route exceptions to staff.",
+    architecture: [
+      { label: "Customer", detail: "Order question" },
+      { label: "WhatsApp", detail: "Verify details" },
+      { label: "Order API", detail: "Check source data" },
+      { label: "Workflow", detail: "Notify or escalate" },
+    ],
+    workflow: [
+      "Request the minimum details needed to identify an order.",
+      "Verify status from the authorized order system.",
+      "Return a concise update without exposing unrelated customer data.",
+      "Escalate exceptions such as missing or delayed records.",
+    ],
+    benefits: [
+      "Faster routine order updates",
+      "Responses based on the source system",
+      "A defined route for exceptions",
+    ],
+  },
+  {
+    slug: "website-ai-chatbot",
+    title: "AI Website Chatbot",
+    category: ["AI Agents", "AI Chatbots", "Business Solutions"],
+    summary:
+      "A website assistant concept that answers approved questions, captures enquiries, and directs visitors to the right next step.",
+    description:
+      "A portfolio demonstration for grounding a website assistant in business information and routing useful enquiries to a team.",
+    technologies: ["OpenAI API", "JavaScript", "Webhooks", "n8n"],
+    cover: "/images/projects/website-chatbot.png",
+    coverAlt: "Website chat interface connected to a knowledge source and lead handoff",
+    status: "Portfolio demonstration",
+    problem:
+      "Website visitors may leave when service details are difficult to find or a contact form asks them to wait for a reply.",
+    solution:
+      "A grounded assistant can answer from approved content, collect an enquiry, and hand off requests that need a person.",
+    architecture: [
+      { label: "Website", detail: "Visitor question" },
+      { label: "Chat UI", detail: "Collect context" },
+      { label: "AI", detail: "Answer from content" },
+      { label: "Webhook", detail: "Send enquiry" },
+    ],
+    workflow: [
+      "Collect the visitor's question and relevant conversation context.",
+      "Search approved business information for a grounded answer.",
+      "Offer a relevant contact path when the answer is unclear.",
+      "Send consented lead details to the configured business workflow.",
+    ],
+    benefits: [
+      "A faster route to business information",
+      "More structured enquiries",
+      "A safe handoff when information is missing",
+    ],
+  },
+];
+
+export const technologyGroups = [
+  {
+    title: "AI and language models",
+    items: ["OpenAI", "ChatGPT API", "Claude", "Google Gemini", "LangChain", "AI Agents", "RAG"],
+  },
+  {
+    title: "Automation platforms",
+    items: ["n8n", "Make.com", "Zapier", "AI Workflow Automation"],
+  },
+  {
+    title: "Programming and development",
+    items: ["Python", "JavaScript", "JSON", "FastAPI", "React", "Next.js"],
+  },
+  {
+    title: "APIs and integrations",
+    items: ["REST APIs", "Webhooks", "API Authentication", "OAuth", "Third-party Integrations"],
+  },
+  {
+    title: "Business applications",
+    items: [
+      "WhatsApp Business API",
+      "HubSpot",
+      "Salesforce",
+      "Google Sheets",
+      "Gmail",
+      "Slack",
+      "CRM Systems",
+      "Booking Systems",
+      "Accounting Software",
+    ],
+  },
+];
+
+export const experience = [
+  {
+    company: "Till Africa POS Limited",
+    role: "Business Development and Sales",
+    focus: "Business development · Sales",
+  },
+  {
+    company: "Safaricom",
+    role: "Customer Support",
+    focus: "Customer engagement · Support",
+  },
+  {
+    company: "Sendy",
+    role: "Business Development and Customer Support",
+    focus: "Business development · Customer support",
+  },
+];
+
+export const approachSteps = [
+  {
+    number: "01",
+    title: "Understand the business problem",
+    detail:
+      "Map the current process, find the bottlenecks, and identify where automation can make a practical difference.",
+  },
+  {
+    number: "02",
+    title: "Design the intelligent solution",
+    detail:
+      "Choose the right models, automation platform, APIs, and integrations for the job.",
+  },
+  {
+    number: "03",
+    title: "Build and integrate",
+    detail:
+      "Connect the workflow, configure the agent, and build clear paths for errors and human review.",
+  },
+  {
+    number: "04",
+    title: "Test, optimise, and scale",
+    detail:
+      "Test real scenarios, improve reliability, and refine the system around actual business needs.",
+  },
+];
+
+export const achievementLabels = [
+  "AI automation projects",
+  "Workflow integrations",
+  "Business processes automated",
+  "Applications connected",
+];
