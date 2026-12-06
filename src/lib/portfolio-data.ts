@@ -518,6 +518,41 @@ export const certifications: {
   { title: "Programming", area: "Learning focus", earned: false, url: null },
 ];
 
+export interface AwardItem {
+  title: string;
+  issuer: string;
+  issuerUrl: string;
+  image: string;
+  imageAlt: string;
+  summary: string;
+  companyOverview: string;
+  impact: string;
+  tags: string[];
+}
+
+export const awards: AwardItem[] = [
+  {
+    title: "SWVL Mavericks Award — Enterprise Sales Automation",
+    issuer: "SWVL Global Holdings",
+    issuerUrl: "https://www.swvl.com",
+    image: "/images/awards/swvl-mavericks-award.jpg",
+    imageAlt:
+      "Arnold Opiyo receiving the SWVL Mavericks award plaque from SWVL Global Holdings leadership",
+    summary:
+      "Awarded the SWVL Mavericks recognition by SWVL Global Holdings for implementing enterprise sales automation systems that streamlined B2B outreach, pipeline management, and corporate deal conversion.",
+    companyOverview:
+      "SWVL Global Holdings (swvl.com) is a global tech-enabled mass transit and enterprise mobility provider delivering managed corporate transportation (Mobility-as-a-Service) and fleet management software (SaaS) for businesses, schools, and transit agencies.",
+    impact:
+      "Automating prospect qualification, CRM pipeline tracking, and structured multi-touch follow-ups cut manual sales admin, shortened B2B enterprise response cycles, and enabled the team to scale outbound corporate shuttle deals and close more B2B accounts consistently.",
+    tags: [
+      "Enterprise Sales Automation",
+      "B2B Mobility",
+      "CRM Workflows",
+      "Pipeline Automation",
+    ],
+  },
+];
+
 export const projectTypes = [
   "AI agent",
   "Automation workflow",
@@ -534,4 +569,4 @@ export const assistantSuggestions = [
   "Is Arnold available for UAE roles?",
 ];
 
-export const assistantContext = `Arnold Roy is an AI Automation Engineer, AI Backend Developer and AI Agents Builder based in Nairobi, Kenya. Availability: ${"Remote, freelance, full-time and UAE relocation"}. AI & Automation Experience: AI Backend Developer (Independent Project-Based Work, Jun 2026 – Dec 2026: 6 REST APIs with Python and FastAPI, authentication and 3 role-based authorization systems with Supabase, LLM/RAG/AI agent workflows, 16 automated evaluation test cases) and AI Automation & Integration Consultant (Freelance, Nairobi, Kenya, Oct 2025 – Jun 2026: 10+ third-party APIs in n8n, OpenAI and LangChain workflows, reduced client onboarding time by over 40%, reusable automation templates). Earlier background: business development, sales, customer engagement and operations at Till Africa POS Limited, Safaricom and Sendy. Degree: Bachelor's in Business Management, University of Sunderland (2013). Skills: ${"OpenAI, Claude, Gemini, LangChain, RAG, n8n, Make.com, Zapier, Python, JavaScript, FastAPI, Supabase, React, REST APIs, webhooks, OAuth, WhatsApp Business API, HubSpot, Salesforce, Google Sheets, Gmail, Slack"}. Portfolio projects are demonstrations, not client deliveries: WhatsApp support agent, lead generation and CRM automation, voice receptionist, appointment booking agent, email automation, business reporting assistant, e-commerce order agent, website chatbot. Contact: ${"opiyoarnold@gmail.com"}.`;
+export const assistantContext = `Arnold Roy is an AI Automation Engineer, AI Backend Developer and AI Agents Builder based in Nairobi, Kenya. Availability: ${"Remote, freelance, full-time and UAE relocation"}. AI & Automation Experience: AI Backend Developer (Independent Project-Based Work, Jun 2026 – Dec 2026: 6 REST APIs with Python and FastAPI, authentication and 3 role-based authorization systems with Supabase, LLM/RAG/AI agent workflows, 16 automated evaluation test cases) and AI Automation & Integration Consultant (Freelance, Nairobi, Kenya, Oct 2025 – Jun 2026: 10+ third-party APIs in n8n, OpenAI and LangChain workflows, reduced client onboarding time by over 40%, reusable automation templates). Awards: SWVL Mavericks Award from SWVL Global Holdings (swvl.com) for Enterprise Sales Automation, increasing B2B corporate mobility sales through automated qualification, CRM workflows, and follow-ups. Earlier background: business development, sales, customer engagement and operations at Till Africa POS Limited, Safaricom and Sendy. Degree: Bachelor's in Business Management, University of Sunderland (2013). Skills: ${"OpenAI, Claude, Gemini, LangChain, RAG, n8n, Make.com, Zapier, Python, JavaScript, FastAPI, Supabase, React, REST APIs, webhooks, OAuth, WhatsApp Business API, HubSpot, Salesforce, Google Sheets, Gmail, Slack"}. Portfolio projects are demonstrations, not client deliveries: WhatsApp support agent, lead generation and CRM automation, voice receptionist, appointment booking agent, email automation, business reporting assistant, e-commerce order agent, website chatbot. Contact: ${"opiyoarnold@gmail.com"}.`;

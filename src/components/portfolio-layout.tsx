@@ -193,6 +193,9 @@ export function SiteFooter() {
             <a href="/#education" className="footer-link">
               Education
             </a>
+            <a href="/#awards" className="footer-link">
+              Awards
+            </a>
             <Link to="/contact" className="footer-link">
               Contact
             </Link>

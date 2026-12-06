@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Check, Download, MapPin } from "lucide-react";
+import { ArrowUpRight, Award, Check, Download, MapPin } from "lucide-react";
 import { useState } from "react";
 
 import { ContactForm } from "@/components/contact-form";
@@ -11,6 +11,7 @@ import { Reveal } from "@/components/reveal";
 import { Button } from "@/components/ui/button";
 import {
   approachSteps,
+  awards,
   certifications,
   education,
   experience,
@@ -331,6 +332,71 @@ function Index() {
                     </a>
                   ) : null}
                 </div>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section id="awards" className="page-section">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Awards & recognition"
+              title="Awards"
+              detail="Recognition for applying enterprise sales automation to drive measurable B2B growth."
+            />
+            <div className="grid gap-6">
+              {awards.map((award) => (
+                <article
+                  key={award.title}
+                  className="surface-card grid items-center gap-8 lg:grid-cols-[0.9fr_1.3fr]"
+                >
+                  <div className="mx-auto w-full max-w-md overflow-hidden rounded-xl border border-border bg-secondary lg:max-w-none">
+                    <img
+                      src={award.image}
+                      alt={award.imageAlt}
+                      className="h-auto w-full object-cover"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <span className="eyebrow-chip inline-flex items-center gap-1.5">
+                        <Award className="size-3.5" aria-hidden="true" /> {award.issuer}
+                      </span>
+                      <a
+                        href={award.issuerUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="footer-link text-sm"
+                      >
+                        swvl.com <ArrowUpRight className="size-4" aria-hidden="true" />
+                      </a>
+                    </div>
+                    <h3 className="mt-4 text-2xl font-bold">{award.title}</h3>
+                    <p className="mt-3 leading-7 text-muted-foreground">{award.summary}</p>
+                    <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                      <div className="rounded-xl border border-border/80 bg-background/40 p-4">
+                        <h4 className="stack-group-title mb-2">About SWVL</h4>
+                        <p className="text-sm leading-6 text-muted-foreground">
+                          {award.companyOverview}
+                        </p>
+                      </div>
+                      <div className="rounded-xl border border-border/80 bg-background/40 p-4">
+                        <h4 className="stack-group-title mb-2">B2B Sales Impact</h4>
+                        <p className="text-sm leading-6 text-muted-foreground">{award.impact}</p>
+                      </div>
+                    </div>
+                    <div className="mt-5 flex flex-wrap gap-2" aria-label="Award focus areas">
+                      {award.tags.map((tag) => (
+                        <span key={tag} className="tech-chip">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </article>
               ))}
             </div>
           </Reveal>
