@@ -1,12 +1,24 @@
 export const contactEmail = "opiyoarnold@gmail.com";
+
+// Editable site settings. Set a value to replace the "not supplied yet" placeholder.
+export const siteLinks: {
+  linkedin: string | null;
+  github: string | null;
+  whatsapp: string | null;
+  cv: string | null;
+} = {
+  linkedin: null,
+  github: null,
+  whatsapp: null,
+  cv: null, // e.g. "/Arnold_Roy_CV.pdf" after adding the file to /public
+};
+export const profileImage = "/images/arnold-roy-profile.png";
+export const heroBadges = ["Python", "n8n", "Make", "OpenAI API", "REST APIs", "AI Agents"];
+export const availability = "Remote · Freelance · Full-time · UAE relocation";
 export const openAssistantEvent = "portfolio:open-assistant";
 
 export type ProjectCategory =
-  | "AI Agents"
-  | "n8n & Automation"
-  | "API Integrations"
-  | "Business Solutions"
-  | "AI Chatbots";
+  "AI Agents" | "n8n & Automation" | "API Integrations" | "Business Solutions" | "AI Chatbots";
 
 export interface PortfolioProject {
   slug: string;
@@ -18,6 +30,8 @@ export interface PortfolioProject {
   cover: string;
   coverAlt: string;
   status: "Portfolio demonstration";
+  githubUrl: string | null;
+  demoUrl: string | null;
   problem: string;
   solution: string;
   architecture: { label: string; detail: string }[];
@@ -44,9 +58,11 @@ export const projects: PortfolioProject[] = [
     description:
       "A portfolio demonstration of a customer support workflow that combines conversational AI with a controlled escalation path.",
     technologies: ["n8n", "OpenAI API", "WhatsApp Business API", "Webhooks"],
-    cover: "/images/projects/whatsapp-support-agent.png",
+    cover: "/images/projects/whatsapp-support-agent.svg",
     coverAlt: "Illustrated WhatsApp customer support workflow with connected AI steps",
     status: "Portfolio demonstration",
+    githubUrl: null,
+    demoUrl: null,
     problem:
       "Teams can spend a large part of the day repeating the same answers while important or unusual requests wait in the queue.",
     solution:
@@ -78,9 +94,11 @@ export const projects: PortfolioProject[] = [
     description:
       "A portfolio demonstration for reducing manual data entry between lead forms, enrichment tools, spreadsheets, and a CRM.",
     technologies: ["n8n", "OpenAI API", "Google Sheets", "CRM APIs"],
-    cover: "/images/projects/lead-crm-automation.png",
+    cover: "/images/projects/lead-crm-automation.svg",
     coverAlt: "Lead records moving through an automated CRM qualification pipeline",
     status: "Portfolio demonstration",
+    githubUrl: null,
+    demoUrl: null,
     problem:
       "Lead details often arrive across multiple channels and need to be cleaned, qualified, and entered by hand.",
     solution:
@@ -112,9 +130,11 @@ export const projects: PortfolioProject[] = [
     description:
       "A portfolio demonstration of a voice-first reception flow with clear limits and a handoff for requests that need a person.",
     technologies: ["AI Voice", "LLMs", "APIs", "Webhooks"],
-    cover: "/images/projects/voice-receptionist.png",
+    cover: "/images/projects/voice-receptionist.svg",
     coverAlt: "Voice receptionist concept connecting a caller to an AI workflow",
     status: "Portfolio demonstration",
+    githubUrl: null,
+    demoUrl: null,
     problem:
       "Calls can arrive while a small team is busy, making it difficult to capture every enquiry and appointment request.",
     solution:
@@ -146,9 +166,11 @@ export const projects: PortfolioProject[] = [
     description:
       "A portfolio demonstration for coordinating customer requests with a calendar while keeping confirmation and error handling explicit.",
     technologies: ["n8n", "Google Calendar API", "OpenAI API", "REST APIs"],
-    cover: "/images/projects/appointment-booking.png",
+    cover: "/images/projects/appointment-booking.svg",
     coverAlt: "Calendar availability and appointment request connected by an automation flow",
     status: "Portfolio demonstration",
+    githubUrl: null,
+    demoUrl: null,
     problem:
       "Booking conversations can involve several messages to clarify the service, time, and availability before a calendar is updated.",
     solution:
@@ -180,9 +202,11 @@ export const projects: PortfolioProject[] = [
     description:
       "A portfolio demonstration for triaging routine email while keeping a person in control of messages that need approval.",
     technologies: ["Gmail API", "OpenAI API", "n8n"],
-    cover: "/images/projects/email-management.png",
+    cover: "/images/projects/email-management.svg",
     coverAlt: "Email messages being categorized and routed through an AI-assisted workflow",
     status: "Portfolio demonstration",
+    githubUrl: null,
+    demoUrl: null,
     problem:
       "Shared inboxes can mix urgent requests, routine questions, and administrative messages that all require manual sorting.",
     solution:
@@ -214,9 +238,11 @@ export const projects: PortfolioProject[] = [
     description:
       "A portfolio demonstration for helping a team review business data in plain language without inventing performance results.",
     technologies: ["Python", "OpenAI API", "Google Sheets", "APIs"],
-    cover: "/images/projects/business-reporting.png",
+    cover: "/images/projects/business-reporting.svg",
     coverAlt: "Business metrics and a reporting summary connected to an analytics workflow",
     status: "Portfolio demonstration",
+    githubUrl: null,
+    demoUrl: null,
     problem:
       "Preparing recurring reports can require collecting data from several tools and manually explaining what changed.",
     solution:
@@ -248,9 +274,11 @@ export const projects: PortfolioProject[] = [
     description:
       "A portfolio demonstration for connecting order questions with verified order data and customer notifications.",
     technologies: ["n8n", "WhatsApp", "REST APIs", "OpenAI API"],
-    cover: "/images/projects/ecommerce-orders.png",
+    cover: "/images/projects/ecommerce-orders.svg",
     coverAlt: "E-commerce order status moving through connected inventory and notification steps",
     status: "Portfolio demonstration",
+    githubUrl: null,
+    demoUrl: null,
     problem:
       "Customers often need a quick answer about order status, while teams repeat lookups across storefront and messaging tools.",
     solution:
@@ -282,9 +310,11 @@ export const projects: PortfolioProject[] = [
     description:
       "A portfolio demonstration for grounding a website assistant in business information and routing useful enquiries to a team.",
     technologies: ["OpenAI API", "JavaScript", "Webhooks", "n8n"],
-    cover: "/images/projects/website-chatbot.png",
+    cover: "/images/projects/website-chatbot.svg",
     coverAlt: "Website chat interface connected to a knowledge source and lead handoff",
     status: "Portfolio demonstration",
+    githubUrl: null,
+    demoUrl: null,
     problem:
       "Website visitors may leave when service details are difficult to find or a contact form asks them to wait for a reply.",
     solution:
@@ -370,8 +400,7 @@ export const approachSteps = [
   {
     number: "02",
     title: "Design the intelligent solution",
-    detail:
-      "Choose the right models, automation platform, APIs, and integrations for the job.",
+    detail: "Choose the right models, automation platform, APIs, and integrations for the job.",
   },
   {
     number: "03",
@@ -393,3 +422,76 @@ export const achievementLabels = [
   "Business processes automated",
   "Applications connected",
 ];
+
+// Stats are derived from real data in this file; edit freely, never invent figures.
+export const stats = [
+  { value: String(projects.length), label: "Portfolio demonstrations" },
+  { value: String(technologyGroups.length), label: "Technology areas" },
+  { value: String(experience.length), label: "Business roles before AI" },
+  { value: "5", label: "Business functions targeted" },
+];
+
+export const transferableSkills = [
+  "Business process analysis",
+  "Customer experience",
+  "Sales automation",
+  "CRM workflows",
+  "Business operations",
+  "Process improvement",
+  "Digital business solutions",
+];
+
+export const testimonials = [
+  {
+    quote: "Sample testimonial: replace this with a real client message once you have one.",
+    name: "Sample client",
+    role: "Placeholder · not a real endorsement",
+  },
+  {
+    quote: "Sample testimonial: edit the `testimonials` list in src/lib/portfolio-data.ts.",
+    name: "Sample colleague",
+    role: "Placeholder · not a real endorsement",
+  },
+  {
+    quote: "Sample testimonial: add a name, role and quote, and the carousel updates itself.",
+    name: "Sample reference",
+    role: "Placeholder · not a real endorsement",
+  },
+];
+
+export const education = {
+  degree: "Bachelor’s Degree in Business Management",
+  school: "University of Sunderland, United Kingdom",
+  year: "Graduated 2013",
+};
+
+// Add a credential URL and set earned: true only for certifications actually completed.
+export const certifications: {
+  title: string;
+  area: string;
+  earned: boolean;
+  url: string | null;
+}[] = [
+  { title: "AI automation", area: "Learning focus", earned: false, url: null },
+  { title: "AI agents", area: "Learning focus", earned: false, url: null },
+  { title: "API integration", area: "Learning focus", earned: false, url: null },
+  { title: "Programming", area: "Learning focus", earned: false, url: null },
+];
+
+export const projectTypes = [
+  "AI agent",
+  "Automation workflow",
+  "API integration",
+  "Business solution",
+  "AI chatbot",
+  "Other",
+];
+
+export const assistantSuggestions = [
+  "What automation work does Arnold do?",
+  "Which tools and APIs does he use?",
+  "Tell me about the WhatsApp agent project",
+  "Is Arnold available for UAE roles?",
+];
+
+export const assistantContext = `Arnold Roy is an aspiring AI Automation Engineer and AI Agents Builder based in Nairobi, Kenya. Availability: ${"Remote, freelance, full-time and UAE relocation"}. Background: business development, sales, customer engagement and operations at Till Africa POS Limited, Safaricom and Sendy. Degree: Bachelor's in Business Management, University of Sunderland (2013). Skills: ${"OpenAI, Claude, Gemini, LangChain, RAG, n8n, Make.com, Zapier, Python, JavaScript, FastAPI, React, REST APIs, webhooks, OAuth, WhatsApp Business API, HubSpot, Salesforce, Google Sheets, Gmail, Slack"}. Portfolio projects are demonstrations, not client deliveries: WhatsApp support agent, lead generation and CRM automation, voice receptionist, appointment booking agent, email automation, business reporting assistant, e-commerce order agent, website chatbot. Contact: ${"opiyoarnold@gmail.com"}.`;

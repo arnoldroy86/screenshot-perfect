@@ -1,23 +1,361 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight, Check, Download, MapPin } from "lucide-react";
+import { useState } from "react";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { ContactForm } from "@/components/contact-form";
+import { Portrait } from "@/components/portrait";
+import { SectionHeading } from "@/components/portfolio-layout";
+import { ProjectCard } from "@/components/project-card";
+import { Reveal } from "@/components/reveal";
+import { Button } from "@/components/ui/button";
+import {
+  approachSteps,
+  certifications,
+  education,
+  experience,
+  heroBadges,
+  projects,
+  siteLinks,
+  stats,
+  technologyGroups,
+  testimonials,
+  transferableSkills,
+} from "@/lib/portfolio-data";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Arnold Roy | AI Automation Engineer & AI Agents Builder" },
+      {
+        name: "description",
+        content:
+          "AI agents, business automations and API integrations by Arnold Roy in Nairobi. Browse portfolio demonstrations and get in touch.",
+      },
+      { property: "og:title", content: "Arnold Roy | AI Automation Engineer" },
+      {
+        property: "og:description",
+        content: "AI agents, workflow automation and connected business systems.",
+      },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const reduce = useReducedMotion();
+  const fade = (delay: number) =>
+    reduce
+      ? {}
+      : {
+          initial: { opacity: 0, y: 18 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.6, delay },
+        };
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <>
+      <section className="hero page-section" aria-labelledby="hero-title">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.15fr_1fr]">
+          <div>
+            <motion.p {...fade(0)} className="section-eyebrow">
+              Automate · Integrate · Accelerate
+            </motion.p>
+            <motion.h1 {...fade(0.08)} id="hero-title" className="hero-title mt-4">
+              Arnold Roy
+            </motion.h1>
+            <motion.p {...fade(0.16)} className="hero-role">
+              AI Automation Engineer · AI Agents Builder
+            </motion.p>
+            <motion.p
+              {...fade(0.24)}
+              className="mt-6 max-w-xl text-lg leading-8 text-muted-foreground"
+            >
+              I build AI-powered business systems, intelligent agents and workflow automations that
+              connect your tools, eliminate manual processes and help your business operate smarter.
+            </motion.p>
+            <motion.div {...fade(0.32)} className="mt-8 flex flex-wrap gap-3">
+              <Button asChild size="lg">
+                <Link to="/projects">View projects</Link>
+              </Button>
+              <Button asChild size="lg" variant="outline">
+                <Link to="/contact">Contact me</Link>
+              </Button>
+              {siteLinks.cv ? (
+                <Button asChild size="lg" variant="ghost">
+                  <a href={siteLinks.cv} download>
+                    <Download aria-hidden="true" /> Download CV
+                  </a>
+                </Button>
+              ) : (
+                <Button size="lg" variant="ghost" disabled title="CV file not added yet">
+                  <Download aria-hidden="true" /> CV coming soon
+                </Button>
+              )}
+            </motion.div>
+            <motion.p
+              {...fade(0.4)}
+              className="mt-6 flex items-center gap-2 text-sm text-muted-foreground"
+            >
+              <MapPin className="size-4 text-primary" aria-hidden="true" /> Nairobi, Kenya ·
+              Available for UAE relocation
+            </motion.p>
+            <motion.div
+              {...fade(0.48)}
+              className="mt-5 flex flex-wrap gap-2"
+              aria-label="Core technologies"
+            >
+              {heroBadges.map((badge) => (
+                <span key={badge} className="tech-chip">
+                  {badge}
+                </span>
+              ))}
+            </motion.div>
+          </div>
+          <motion.div {...fade(0.2)}>
+            <Portrait />
+          </motion.div>
+        </div>
+      </section>
+
+      <section id="about" className="page-section">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <Reveal>
+            <SectionHeading
+              eyebrow="About me"
+              title="Building intelligent systems that eliminate repetitive work."
+            />
+            <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr]">
+              <div className="grid max-w-2xl gap-5 leading-8 text-muted-foreground">
+                <p>
+                  I am Arnold Roy, an aspiring AI Automation Engineer and AI Agents Builder with a
+                  background in business development, sales, customer engagement and business
+                  operations.
+                </p>
+                <p>
+                  My professional focus is combining artificial intelligence, automation platforms
+                  and API integrations to build intelligent systems that solve real business
+                  problems.
+                </p>
+                <p>
+                  I am particularly interested in developing solutions that connect different
+                  business applications and automate processes across sales, customer support,
+                  marketing, administration and operations.
+                </p>
+                <p>
+                  My goal is to help businesses reduce operational costs, improve productivity and
+                  create better customer experiences through intelligent automation.
+                </p>
+              </div>
+              <div className="grid grid-cols-2 gap-4 self-start">
+                {stats.map((stat) => (
+                  <div key={stat.label} className="surface-card">
+                    <div className="stat-value">{stat.value}</div>
+                    <p className="mt-3 text-sm text-muted-foreground">{stat.label}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section id="stack" className="page-section">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Technology stack"
+              title="Tools I use to connect AI with business systems."
+            />
+            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {technologyGroups.map((group) => (
+                <div key={group.title} className="surface-card">
+                  <h3 className="stack-group-title">{group.title}</h3>
+                  <div className="flex flex-wrap gap-2">
+                    {group.items.map((item) => (
+                      <span key={item} className="tech-chip">
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section id="experience" className="page-section">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Professional experience"
+              title="Business experience that shapes how I automate."
+              detail="My roles so far are in sales, customer support and business development. The AI projects below are independent portfolio work, not employment."
+            />
+            <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr]">
+              <div className="timeline">
+                {experience.map((job) => (
+                  <article key={job.company} className="timeline-item surface-card">
+                    <h3 className="text-xl font-semibold">{job.role}</h3>
+                    <p className="mt-1 text-primary">{job.company}</p>
+                    <p className="mt-3 text-sm text-muted-foreground">{job.focus}</p>
+                  </article>
+                ))}
+              </div>
+              <div className="self-start">
+                <div className="surface-card">
+                  <h3 className="stack-group-title">Transferable skills</h3>
+                  <div className="flex flex-wrap gap-2">
+                    {transferableSkills.map((skill) => (
+                      <span key={skill} className="eyebrow-chip">
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <div className="surface-card mt-5">
+                  <h3 className="text-lg font-semibold">Independent AI portfolio projects</h3>
+                  <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                    Self-directed demonstrations of AI agents and automations.
+                  </p>
+                  <Button asChild variant="outline" className="mt-4">
+                    <Link to="/projects">
+                      See the projects <ArrowUpRight aria-hidden="true" />
+                    </Link>
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section id="projects" className="page-section">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <Reveal>
+            <SectionHeading
+              eyebrow="AI automation projects"
+              title="Portfolio demonstrations of what I can build."
+              detail="Each project is a demonstration or work in progress until verified."
+            />
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {projects.slice(0, 3).map((project) => (
+                <ProjectCard key={project.slug} project={project} />
+              ))}
+            </div>
+            <Button asChild size="lg" className="mt-8">
+              <Link to="/projects">
+                View all {projects.length} projects <ArrowUpRight aria-hidden="true" />
+              </Link>
+            </Button>
+          </Reveal>
+        </div>
+      </section>
+
+      <section id="approach" className="page-section">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <Reveal>
+            <SectionHeading
+              eyebrow="My approach"
+              title="From the business problem to a working system."
+            />
+            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+              {approachSteps.map((step) => (
+                <div key={step.number} className="surface-card">
+                  <div className="step-number">{step.number}</div>
+                  <h3 className="mt-3 text-lg font-semibold">{step.title}</h3>
+                  <p className="mt-3 text-sm leading-6 text-muted-foreground">{step.detail}</p>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section id="references" className="page-section">
+        <div className="mx-auto max-w-4xl px-5 sm:px-8">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Testimonials"
+              title="What people say."
+              detail="These are sample entries to show the layout. Replace them with real endorsements."
+            />
+            <TestimonialCarousel />
+          </Reveal>
+        </div>
+      </section>
+
+      <section id="education" className="page-section">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Education and certifications"
+              title="Where I studied and what I’m learning."
+            />
+            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+              <div className="surface-card md:col-span-2 lg:col-span-4">
+                <h3 className="text-xl font-semibold">{education.degree}</h3>
+                <p className="mt-2 text-primary">{education.school}</p>
+                <p className="mt-1 text-sm text-muted-foreground">{education.year}</p>
+              </div>
+              {certifications.map((cert) => (
+                <div key={cert.title} className="surface-card">
+                  <h3 className="font-semibold">{cert.title}</h3>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    {cert.earned ? "Completed" : `${cert.area}. No credential listed yet.`}
+                  </p>
+                  {cert.earned && cert.url ? (
+                    <a href={cert.url} className="footer-link mt-3">
+                      View credential <ArrowUpRight aria-hidden="true" />
+                    </a>
+                  ) : null}
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section id="contact" className="page-section">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Contact"
+              title="Let’s build something intelligent together."
+              detail="Tell me about the process you want to automate and I’ll reply by email."
+            />
+            <ContactForm />
+          </Reveal>
+        </div>
+      </section>
+    </>
+  );
+}
+
+function TestimonialCarousel() {
+  const [index, setIndex] = useState(0);
+  const item = testimonials[index];
+  if (!item) return null;
+  return (
+    <div className="surface-card">
+      <p className="text-xl leading-8">“{item.quote}”</p>
+      <p className="mt-5 font-semibold">{item.name}</p>
+      <p className="text-sm text-muted-foreground">{item.role}</p>
+      <div className="mt-6 flex items-center gap-2" role="group" aria-label="Choose testimonial">
+        {testimonials.map((entry, i) => (
+          <button
+            key={entry.name}
+            type="button"
+            aria-label={`Show testimonial ${i + 1}`}
+            aria-current={i === index}
+            onClick={() => setIndex(i)}
+            className={`h-2 rounded-full transition-all ${i === index ? "w-8 bg-primary" : "w-2 bg-muted-foreground/40"}`}
+          />
+        ))}
+        <Check className="ml-auto size-4 text-muted-foreground" aria-hidden="true" />
+        <span className="text-xs text-muted-foreground">Sample content</span>
+      </div>
     </div>
   );
 }
