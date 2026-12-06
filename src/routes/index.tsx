@@ -190,16 +190,36 @@ function Index() {
           <Reveal>
             <SectionHeading
               eyebrow="Professional experience"
-              title="Business experience that shapes how I automate."
-              detail="My roles so far are in sales, customer support and business development. The AI projects below are independent portfolio work, not employment."
+              title="AI & Automation Experience"
+              detail="Building AI-powered backend systems, intelligent workflows, and end-to-end API automations for businesses."
             />
             <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr]">
               <div className="timeline">
                 {experience.map((job) => (
-                  <article key={job.company} className="timeline-item surface-card">
-                    <h3 className="text-xl font-semibold">{job.role}</h3>
-                    <p className="mt-1 text-primary">{job.company}</p>
-                    <p className="mt-3 text-sm text-muted-foreground">{job.focus}</p>
+                  <article key={`${job.role}-${job.company}`} className="timeline-item surface-card">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 className="text-xl font-semibold">
+                        {job.role} <span className="text-muted-foreground">|</span>{" "}
+                        <span className="text-primary">{job.company}</span>
+                      </h3>
+                      <span className="font-mono text-xs text-muted-foreground">{job.period}</span>
+                    </div>
+                    <p className="mt-3 text-sm leading-6 text-muted-foreground">{job.summary}</p>
+                    <ul className="check-list mt-4 text-sm">
+                      {job.highlights.map((item) => (
+                        <li key={item}>
+                          <Check aria-hidden="true" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="mt-5 flex flex-wrap gap-2" aria-label="Technologies">
+                      {job.technologies.map((tech) => (
+                        <span key={tech} className="tech-chip">
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
                   </article>
                 ))}
               </div>

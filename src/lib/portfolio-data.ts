@@ -372,21 +372,61 @@ export const technologyGroups = [
   },
 ];
 
-export const experience = [
+export interface ExperienceItem {
+  role: string;
+  company: string;
+  period: string;
+  summary: string;
+  highlights: string[];
+  technologies: string[];
+}
+
+export const experience: ExperienceItem[] = [
   {
-    company: "Till Africa POS Limited",
-    role: "Business Development and Sales",
-    focus: "Business development · Sales",
+    role: "AI Backend Developer",
+    company: "Independent Project-Based Work",
+    period: "Jun 2026 – Dec 2026",
+    summary:
+      "Developed AI-powered backend systems, REST APIs, authentication frameworks and intelligent workflows, leveraging Python, FastAPI, Supabase and modern LLM technologies.",
+    highlights: [
+      "Developed 6 production-oriented REST APIs using Python and FastAPI.",
+      "Implemented authentication and 3 role-based authorization systems using Supabase.",
+      "Built and tested AI-powered backend workflows incorporating LLMs, Retrieval-Augmented Generation (RAG) and AI agents.",
+      "Created and executed 16 automated test cases for an AI backend evaluation suite.",
+    ],
+    technologies: [
+      "Python",
+      "FastAPI",
+      "Supabase",
+      "REST APIs",
+      "LLMs",
+      "RAG",
+      "AI Agents",
+      "API Integration",
+    ],
   },
   {
-    company: "Safaricom",
-    role: "Customer Support",
-    focus: "Customer engagement · Support",
-  },
-  {
-    company: "Sendy",
-    role: "Business Development and Customer Support",
-    focus: "Business development · Customer support",
+    role: "AI Automation & Integration Consultant",
+    company: "Freelance",
+    period: "Nairobi, Kenya | Oct 2025 – Jun 2026",
+    summary:
+      "Designed and implemented end-to-end AI automation solutions and API integrations for founders and small businesses, streamlining sales, customer support and business operations.",
+    highlights: [
+      "Integrated 10+ third-party APIs into automated workflows using n8n.",
+      "Designed AI-powered workflows integrating OpenAI, LangChain and external business applications.",
+      "Reduced client onboarding time by over 40% through workflow automation and process optimization.",
+      "Developed reusable automation templates to help businesses streamline operations and scale without increasing manual workloads.",
+      "Connected business applications and services through API-based integrations to improve data flow and operational efficiency.",
+    ],
+    technologies: [
+      "n8n",
+      "OpenAI",
+      "LangChain",
+      "REST APIs",
+      "Webhooks",
+      "AI Automation",
+      "API Integration",
+    ],
   },
 ];
 
@@ -427,7 +467,7 @@ export const achievementLabels = [
 export const stats = [
   { value: String(projects.length), label: "Portfolio demonstrations" },
   { value: String(technologyGroups.length), label: "Technology areas" },
-  { value: String(experience.length), label: "Business roles before AI" },
+  { value: String(experience.length), label: "AI & automation roles" },
   { value: "5", label: "Business functions targeted" },
 ];
 
@@ -494,4 +534,4 @@ export const assistantSuggestions = [
   "Is Arnold available for UAE roles?",
 ];
 
-export const assistantContext = `Arnold Roy is an aspiring AI Automation Engineer and AI Agents Builder based in Nairobi, Kenya. Availability: ${"Remote, freelance, full-time and UAE relocation"}. Background: business development, sales, customer engagement and operations at Till Africa POS Limited, Safaricom and Sendy. Degree: Bachelor's in Business Management, University of Sunderland (2013). Skills: ${"OpenAI, Claude, Gemini, LangChain, RAG, n8n, Make.com, Zapier, Python, JavaScript, FastAPI, React, REST APIs, webhooks, OAuth, WhatsApp Business API, HubSpot, Salesforce, Google Sheets, Gmail, Slack"}. Portfolio projects are demonstrations, not client deliveries: WhatsApp support agent, lead generation and CRM automation, voice receptionist, appointment booking agent, email automation, business reporting assistant, e-commerce order agent, website chatbot. Contact: ${"opiyoarnold@gmail.com"}.`;
+export const assistantContext = `Arnold Roy is an AI Automation Engineer, AI Backend Developer and AI Agents Builder based in Nairobi, Kenya. Availability: ${"Remote, freelance, full-time and UAE relocation"}. AI & Automation Experience: AI Backend Developer (Independent Project-Based Work, Jun 2026 – Dec 2026: 6 REST APIs with Python and FastAPI, authentication and 3 role-based authorization systems with Supabase, LLM/RAG/AI agent workflows, 16 automated evaluation test cases) and AI Automation & Integration Consultant (Freelance, Nairobi, Kenya, Oct 2025 – Jun 2026: 10+ third-party APIs in n8n, OpenAI and LangChain workflows, reduced client onboarding time by over 40%, reusable automation templates). Earlier background: business development, sales, customer engagement and operations at Till Africa POS Limited, Safaricom and Sendy. Degree: Bachelor's in Business Management, University of Sunderland (2013). Skills: ${"OpenAI, Claude, Gemini, LangChain, RAG, n8n, Make.com, Zapier, Python, JavaScript, FastAPI, Supabase, React, REST APIs, webhooks, OAuth, WhatsApp Business API, HubSpot, Salesforce, Google Sheets, Gmail, Slack"}. Portfolio projects are demonstrations, not client deliveries: WhatsApp support agent, lead generation and CRM automation, voice receptionist, appointment booking agent, email automation, business reporting assistant, e-commerce order agent, website chatbot. Contact: ${"opiyoarnold@gmail.com"}.`;
