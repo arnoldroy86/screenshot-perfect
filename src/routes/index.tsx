@@ -202,7 +202,10 @@ function Index() {
                 aria-label="Professional experience, scrollable"
               >
                 {experience.map((job) => (
-                  <article key={`${job.role}-${job.company}`} className="timeline-item surface-card">
+                  <article
+                    key={`${job.role}-${job.company}`}
+                    className="timeline-item surface-card"
+                  >
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <h3 className="text-xl font-semibold">
                         {job.role} <span className="text-muted-foreground">|</span>{" "}
