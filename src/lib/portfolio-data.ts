@@ -407,9 +407,9 @@ export const projects: PortfolioProject[] = [
     title: "Pwani Oil Order Processing Automation",
     category: ["Enterprise", "Business Solutions", "API Integrations"],
     summary:
-      "Automated order intake for one of Kenya's best-known consumer goods producers: orders from email, scans and WhatsApp are read, checked and routed into the ERP, with order entry three times faster.",
+      "Automated order intake for a well-known consumer goods producer: orders from email, scans and WhatsApp are read, checked and routed into the ERP, with order entry three times faster.",
     description:
-      "An enterprise automation for Pwani Oil Products, the Kenyan maker of brands such as Freshfri, Salit and Detrex, that turns orders arriving in many formats into clean ERP entries around the clock.",
+      "An enterprise automation for Pwani Oil Products, the maker of brands such as Freshfri, Salit and Detrex, that turns orders arriving in many formats into clean ERP entries around the clock.",
     technologies: [
       "AI document reading",
       "ERP integration",
@@ -701,6 +701,8 @@ export interface EnterpriseProject {
   solution: string;
   technologies: string[];
   projectSlug: string | null;
+  image: string;
+  imageAlt: string;
 }
 
 export const enterpriseProjects: EnterpriseProject[] = [
@@ -716,6 +718,8 @@ export const enterpriseProjects: EnterpriseProject[] = [
       "Workflow automation streamlined how orders are processed, replacing repeated manual steps with an automated flow.",
     technologies: ["Workflow automation", "Order processing", "Data automation"],
     projectSlug: "pwani-order-automation",
+    image: "/images/enterprise/pwani-oil.jpg",
+    imageAlt: "Pwani Oil Products range of cooking oils and margarines on a kitchen counter",
   },
   {
     slug: "kenchic-productivity",
@@ -729,5 +733,7 @@ export const enterpriseProjects: EnterpriseProject[] = [
       "Manual data workflows were automated so the existing team could take on a much larger workload.",
     technologies: ["Workflow automation", "Data automation", "Process improvement"],
     projectSlug: "kenchic-order-automation",
+    image: "/images/enterprise/kenchic.jpg",
+    imageAlt: "Staff in hairnets and white coats sorting chickens on a processing line at Kenchic",
   },
 ];

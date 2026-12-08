@@ -823,3 +823,23 @@ body,
 .enterprise-stat .stat-value {
   font-size: 2rem;
 }
+
+.enterprise-card .project-card-image-link {
+  background: var(--color-secondary);
+}
+@media (min-width: 768px) {
+  .enterprise-card.project-card-horizontal .project-card-image-link {
+    width: clamp(20rem, 38%, 28rem);
+    min-height: 22rem;
+  }
+  .enterprise-card.project-card-horizontal .project-card-image {
+    object-fit: cover;
+    object-position: center;
+  }
+}
+@media (max-width: 767px) {
+  .enterprise-card .project-card-image {
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+}
