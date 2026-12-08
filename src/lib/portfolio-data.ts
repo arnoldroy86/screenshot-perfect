@@ -510,7 +510,7 @@ export const experience: ExperienceItem[] = [
     company: "Independent Project-Based Work",
     period: "Jun 2026 – Dec 2026",
     summary:
-      "Developed AI-powered backend systems, REST APIs, authentication frameworks and intelligent workflows, leveraging Python, FastAPI, Supabase and modern LLM technologies.",
+      "Developed AI-powered backend systems, REST APIs, authentication frameworks and AI-driven workflows, leveraging Python, FastAPI, Supabase and modern LLM technologies.",
     highlights: [
       "Developed 6 production-oriented REST APIs using Python and FastAPI.",
       "Implemented authentication and 3 role-based authorization systems using Supabase.",
@@ -562,7 +562,7 @@ export const approachSteps = [
   },
   {
     number: "02",
-    title: "Design the intelligent solution",
+    title: "Design the AI solution",
     detail: "Choose the right models, automation platform, APIs, and integrations for the job.",
   },
   {

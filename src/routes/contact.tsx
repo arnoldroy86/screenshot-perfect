@@ -27,7 +27,7 @@ function ContactPage() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading
           eyebrow="Contact"
-          title="Let’s build something intelligent together."
+          title="Let’s build something smart together."
           detail="Tell me about the process you want to automate and I’ll reply by email."
         />
         <ContactForm />

@@ -164,8 +164,8 @@ export function SiteFooter() {
             </span>
           </Link>
           <p className="mt-4 max-w-sm text-sm leading-6 text-muted-foreground">
-            AI Automation Engineer · AI Agents Builder. Building intelligent systems for a smarter,
-            more automated future.
+            AI Automation Engineer · AI Agents Builder. Building AI systems for a smarter, more
+            automated future.
           </p>
           <p className="mt-5 font-mono text-xs uppercase text-primary">
             Automate · Integrate · Accelerate

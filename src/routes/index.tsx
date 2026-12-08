@@ -4,6 +4,7 @@ import { ArrowUpRight, Award, Check, Download } from "lucide-react";
 import { useState } from "react";
 
 import { ContactForm } from "@/components/contact-form";
+import { EnterpriseCard } from "@/components/enterprise-card";
 import { Portrait } from "@/components/portrait";
 import { SectionHeading } from "@/components/portfolio-layout";
 import { ProjectCard } from "@/components/project-card";
@@ -73,8 +74,8 @@ function Index() {
               {...fade(0.24)}
               className="mt-6 max-w-xl text-lg leading-8 text-muted-foreground"
             >
-              I build AI-powered business systems, intelligent agents and workflow automations that
-              connect your tools, eliminate manual processes and help your business operate smarter.
+              I build AI-powered business systems, AI agents and workflow automations that connect
+              your tools, eliminate manual processes and help your business operate smarter.
             </motion.p>
             <motion.div {...fade(0.32)} className="mt-8 flex flex-wrap gap-3">
               <Button asChild size="lg">
@@ -118,28 +119,30 @@ function Index() {
           <Reveal>
             <SectionHeading
               eyebrow="About me"
-              title="Building intelligent systems that eliminate repetitive work."
+              title="Building systems that eliminate repetitive work."
             />
             <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr]">
               <div className="grid max-w-2xl gap-5 leading-8 text-muted-foreground">
                 <p>
-                  I am Arnold Roy, an aspiring AI Automation Engineer and AI Agents Builder with a
-                  background in business development, sales, customer engagement and business
-                  operations.
+                  Too many businesses lose hours every week to repetitive work: retyping orders,
+                  answering the same questions and chasing follow-ups across tools that don’t talk
+                  to each other. I help by building AI agents and automations that connect your
+                  systems and handle that work for you, so your team can focus on customers and
+                  growth.
+                </p>
+                <p>
+                  I am Arnold Roy, an AI Automation Engineer and AI Agents Builder with a background
+                  in business development, sales, customer engagement and business operations.
                 </p>
                 <p>
                   My professional focus is combining artificial intelligence, automation platforms
-                  and API integrations to build intelligent systems that solve real business
-                  problems.
+                  and API integrations to build systems that solve real business problems.
                 </p>
                 <p>
-                  I am particularly interested in developing solutions that connect different
-                  business applications and automate processes across sales, customer support,
-                  marketing, administration and operations.
-                </p>
-                <p>
-                  My goal is to help businesses reduce operational costs, improve productivity and
-                  create better customer experiences through intelligent automation.
+                  I connect different business applications and automate processes across sales,
+                  customer support, marketing, administration and operations, to help businesses
+                  reduce operational costs, improve productivity and create better customer
+                  experiences.
                 </p>
               </div>
               <div className="grid grid-cols-2 gap-4 self-start">
@@ -186,7 +189,7 @@ function Index() {
             <SectionHeading
               eyebrow="Professional experience"
               title="AI & Automation Experience"
-              detail="Building AI-powered backend systems, intelligent workflows, and end-to-end API automations for businesses."
+              detail="Building AI-powered backend systems, AI workflows, and end-to-end API automations for businesses."
             />
             <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr]">
               <div
@@ -257,111 +260,7 @@ function Index() {
       <section id="projects" className="page-section">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <Reveal>
-            <SectionHeading
-              eyebrow="AI automation projects"
-              title="Portfolio demonstrations of what I can build."
-              detail="Each project is a demonstration or work in progress until verified."
-            />
-            <div className="grid gap-6">
-              {projects.slice(0, 4).map((project) => (
-                <ProjectCard key={project.slug} project={project} layout="horizontal" />
-              ))}
-            </div>
-            <Button asChild size="lg" className="mt-8">
-              <Link to="/projects">
-                View all {projects.length} projects <ArrowUpRight aria-hidden="true" />
-              </Link>
-            </Button>
-          </Reveal>
-        </div>
-      </section>
-
-      <section id="enterprise" className="page-section">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <Reveal>
-            <SectionHeading
-              eyebrow="Enterprise portfolio"
-              title="Automation for established businesses."
-              detail="Real engagements with established businesses, shown as problem, solution and result."
-            />
-            <div className="grid gap-6">
-              {enterpriseProjects.map((project) => (
-                <article
-                  key={project.slug}
-                  className="project-card project-card-horizontal enterprise-card group"
-                >
-                  {project.projectSlug ? (
-                    <Link
-                      to="/projects/$slug"
-                      params={{ slug: project.projectSlug }}
-                      className="project-card-image-link"
-                      aria-label={`Read the ${project.client} case`}
-                    >
-                      <img
-                        className="project-card-image"
-                        src={project.image}
-                        alt={project.imageAlt}
-                        loading="lazy"
-                      />
-                    </Link>
-                  ) : (
-                    <div className="project-card-image-link">
-                      <img
-                        className="project-card-image"
-                        src={project.image}
-                        alt={project.imageAlt}
-                        loading="lazy"
-                      />
-                    </div>
-                  )}
-                  <div className="flex flex-1 flex-col p-5 sm:p-6">
-                    <div className="flex items-start justify-between gap-4">
-                      <div>
-                        <p className="section-eyebrow">{project.client}</p>
-                        <h3 className="mt-2 text-xl font-semibold">{project.title}</h3>
-                      </div>
-                      <div
-                        className="enterprise-stat"
-                        aria-label={`${project.outcomeValue} ${project.outcomeLabel}`}
-                      >
-                        <span className="stat-value">{project.outcomeValue}</span>
-                        <span className="text-xs text-muted-foreground">
-                          {project.outcomeLabel}
-                        </span>
-                      </div>
-                    </div>
-                    <dl className="mt-5 grid gap-4">
-                      <div>
-                        <dt className="stack-group-title">Problem</dt>
-                        <dd className="text-sm leading-6 text-muted-foreground">
-                          {project.problem}
-                        </dd>
-                      </div>
-                      <div>
-                        <dt className="stack-group-title">Solution</dt>
-                        <dd className="text-sm leading-6 text-muted-foreground">
-                          {project.solution}
-                        </dd>
-                      </div>
-                    </dl>
-                    <div className="mt-5 flex flex-wrap gap-2" aria-label="Technologies">
-                      {project.technologies.map((t) => (
-                        <span key={t} className="tech-chip">
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                    {project.projectSlug ? (
-                      <Button asChild variant="outline" className="mt-5 w-fit gap-3">
-                        <Link to="/projects/$slug" params={{ slug: project.projectSlug }}>
-                          Read the full case <ArrowUpRight aria-hidden="true" />
-                        </Link>
-                      </Button>
-                    ) : null}
-                  </div>
-                </article>
-              ))}
-            </div>
+            <PortfolioShowcase />
           </Reveal>
         </div>
       </section>
@@ -500,7 +399,7 @@ function Index() {
           <Reveal>
             <SectionHeading
               eyebrow="Contact"
-              title="Let’s build something intelligent together."
+              title="Let’s build something smart together."
               detail="Tell me about the process you want to automate and I’ll reply by email."
             />
             <ContactForm />
@@ -535,5 +434,63 @@ function TestimonialCarousel() {
         <span className="text-xs text-muted-foreground">Sample content</span>
       </div>
     </div>
+  );
+}
+
+type Portfolio = "independent" | "enterprise";
+
+function PortfolioShowcase() {
+  const [portfolio, setPortfolio] = useState<Portfolio>("independent");
+  const independent = projects.filter((project) => project.status === "Portfolio demonstration");
+  const options: { id: Portfolio; label: string }[] = [
+    { id: "independent", label: "Independent AI portfolio projects" },
+    { id: "enterprise", label: "Enterprise portfolio projects" },
+  ];
+
+  return (
+    <>
+      <SectionHeading
+        eyebrow="AI automation projects"
+        title={
+          portfolio === "independent"
+            ? "Portfolio demonstrations of what I can build."
+            : "Automation for established businesses."
+        }
+        detail={
+          portfolio === "independent"
+            ? "Each project is a demonstration or work in progress until verified."
+            : "Real engagements with established businesses, shown as problem, solution and result."
+        }
+      />
+      <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Choose a portfolio">
+        {options.map((option) => (
+          <button
+            key={option.id}
+            type="button"
+            className="filter-chip"
+            aria-pressed={portfolio === option.id}
+            onClick={() => setPortfolio(option.id)}
+          >
+            {option.label}
+          </button>
+        ))}
+      </div>
+      <div className="grid gap-6">
+        {portfolio === "independent"
+          ? independent
+              .slice(0, 4)
+              .map((project) => (
+                <ProjectCard key={project.slug} project={project} layout="horizontal" />
+              ))
+          : enterpriseProjects.map((project) => (
+              <EnterpriseCard key={project.slug} project={project} />
+            ))}
+      </div>
+      <Button asChild size="lg" className="mt-8">
+        <Link to="/projects">
+          View all {projects.length} projects <ArrowUpRight aria-hidden="true" />
+        </Link>
+      </Button>
+    </>
   );
 }
