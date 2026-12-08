@@ -265,6 +265,23 @@ function Index() {
         </div>
       </section>
 
+      <section id="enterprise" className="page-section">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Enterprise portfolio"
+              title="Automation for established businesses."
+              detail="Real engagements with established businesses, shown as problem, solution and result."
+            />
+            <div className="grid gap-6">
+              {enterpriseProjects.map((project) => (
+                <EnterpriseCard key={project.slug} project={project} />
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       <section id="approach" className="page-section">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <Reveal>
