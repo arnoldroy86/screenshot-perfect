@@ -1,8 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
-import { assistantContext, contactEmail } from "@/lib/portfolio-data";
-
 export const contactSchema = z.object({
   name: z.string().trim().min(2, "Enter your full name").max(100),
   email: z.string().trim().email("Enter a valid email address").max(200),
@@ -43,45 +41,3 @@ export const submitContact = createServerFn({ method: "POST" })
       return { status: "failed" };
     }
   });
-
-const chatSchema = z.object({
-  messages: z
-    .array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().max(2000) }))
-    .min(1)
-    .max(20),
-});
-
-// Calls Lovable's AI gateway with LOVABLE_API_KEY (server-side only).
-export const askAssistant = createServerFn({ method: "POST" })
-  .inputValidator(chatSchema)
-  .handler(
-    async ({
-      data,
-    }): Promise<{ status: "ok"; reply: string } | { status: "not_configured" | "failed" }> => {
-      const key = process.env["LOVABLE_API_KEY"];
-      if (!key) return { status: "not_configured" };
-
-      try {
-        const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
-          method: "POST",
-          headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-          body: JSON.stringify({
-            model: "google/gemini-2.5-flash",
-            messages: [
-              {
-                role: "system",
-                content: `You are Arnold's AI Assistant on his portfolio site. Answer only from the facts below, briefly and plainly. If something is not covered, say you don't know and suggest contacting ${contactEmail}. Never invent clients, results or certifications.\n\n${assistantContext}`,
-              },
-              ...data.messages,
-            ],
-          }),
-        });
-        if (!response.ok) return { status: "failed" };
-        const json = (await response.json()) as { choices?: { message?: { content?: string } }[] };
-        const reply = json.choices?.[0]?.message?.content?.trim();
-        return reply ? { status: "ok", reply } : { status: "failed" };
-      } catch {
-        return { status: "failed" };
-      }
-    },
-  );

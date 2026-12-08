@@ -176,9 +176,6 @@ export function ContactForm() {
             </li>
           ) : null}
         </ul>
-        <p className="mt-3 text-sm leading-6 text-muted-foreground">
-          Nairobi, Kenya · Remote · UAE opportunities
-        </p>
       </div>
     </div>
   );

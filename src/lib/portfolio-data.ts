@@ -9,13 +9,14 @@ export const siteLinks: {
 } = {
   linkedin: null,
   github: null,
-  whatsapp: null,
+  whatsapp: "https://wa.me/254740570038",
   cv: null, // e.g. "/Arnold_Roy_CV.pdf" after adding the file to /public
 };
 export const profileImage = "/images/arnold-roy-profile.png";
 export const heroBadges = ["Python", "n8n", "Make", "OpenAI API", "REST APIs", "AI Agents"];
 export const availability = "Remote · Freelance · Full-time · UAE relocation";
-export const openAssistantEvent = "portfolio:open-assistant";
+export const whatsappMessage =
+  "Hi Arnold, I found your portfolio and would like to talk about an automation project.";
 
 export type ProjectCategory =
   | "AI Agents"
@@ -679,15 +680,6 @@ export const projectTypes = [
   "AI chatbot",
   "Other",
 ];
-
-export const assistantSuggestions = [
-  "What automation work does Arnold do?",
-  "Which tools and APIs does he use?",
-  "Tell me about the WhatsApp agent project",
-  "Is Arnold available for UAE roles?",
-];
-
-export const assistantContext = `Arnold Roy is an AI Automation Engineer, AI Backend Developer and AI Agents Builder based in Nairobi, Kenya. Availability: ${"Remote, freelance, full-time and UAE relocation"}. AI & Automation Experience: AI Backend Developer (Independent Project-Based Work, Jun 2026 – Dec 2026: 6 REST APIs with Python and FastAPI, authentication and 3 role-based authorization systems with Supabase, LLM/RAG/AI agent workflows, 16 automated evaluation test cases) and AI Automation & Integration Consultant (Freelance, Nairobi, Kenya, Oct 2025 – Jun 2026: 10+ third-party APIs in n8n, OpenAI and LangChain workflows, reduced client onboarding time by over 40%, reusable automation templates). Awards: SWVL Mavericks Award from SWVL Global Holdings (swvl.com) for Enterprise Sales Automation, increasing B2B corporate mobility sales through automated qualification, CRM workflows, and follow-ups. Earlier background: business development, sales, customer engagement and operations at Safaricom and Sendy. Degree: Bachelor's in Business Management, University of Sunderland (2013). Skills: ${"OpenAI, Claude, Gemini, LangChain, RAG, n8n, Make.com, Zapier, Python, JavaScript, FastAPI, Supabase, React, REST APIs, webhooks, OAuth, WhatsApp Business API, HubSpot, Salesforce, Google Sheets, Gmail, Slack"}. Portfolio projects are demonstrations, not client deliveries: WhatsApp support agent, lead generation and CRM automation, voice receptionist, appointment booking agent, email automation, business reporting assistant, e-commerce order agent, website chatbot. Contact: ${"hello@arnoldroyai.com"}.`;
 
 // Enterprise engagements. Outcomes are the headline results reported for each engagement;
 // add your own role and any further verified detail in `role` and `details` before publishing more.

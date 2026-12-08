@@ -131,10 +131,6 @@ function Index() {
                   growth.
                 </p>
                 <p>
-                  I am Arnold Roy, an AI Automation Engineer and AI Agents Builder with a background
-                  in business development, sales, customer engagement and business operations.
-                </p>
-                <p>
                   My professional focus is combining artificial intelligence, automation platforms
                   and API integrations to build systems that solve real business problems.
                 </p>
@@ -239,17 +235,6 @@ function Index() {
                       </span>
                     ))}
                   </div>
-                </div>
-                <div className="surface-card mt-5">
-                  <h3 className="text-lg font-semibold">Independent AI portfolio projects</h3>
-                  <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                    Self-directed demonstrations of AI agents and automations.
-                  </p>
-                  <Button asChild variant="outline" className="mt-4">
-                    <Link to="/projects">
-                      See the projects <ArrowUpRight aria-hidden="true" />
-                    </Link>
-                  </Button>
                 </div>
               </div>
             </div>

@@ -843,3 +843,27 @@ body,
     object-fit: cover;
   }
 }
+
+.whatsapp-trigger {
+  display: grid;
+  place-items: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+  box-shadow: 0 0 40px oklch(var(--glow) / 40%);
+  transition: transform 0.2s;
+}
+.whatsapp-trigger:hover {
+  transform: scale(1.06);
+}
+.whatsapp-trigger svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-trigger {
+    transition: none;
+  }
+}

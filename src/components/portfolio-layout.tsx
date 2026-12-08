@@ -4,7 +4,7 @@ import { ArrowDownRight, ArrowUpRight, Menu, X } from "lucide-react";
 
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
-import { contactEmail, openAssistantEvent, siteLinks } from "@/lib/portfolio-data";
+import { contactEmail, siteLinks, whatsappMessage } from "@/lib/portfolio-data";
 
 const anchorLinks = [
   { label: "About", id: "about" },
@@ -32,10 +32,7 @@ export function SiteHeader() {
     return () => observer.disconnect();
   }, []);
 
-  const askAssistant = () => {
-    window.dispatchEvent(new Event(openAssistantEvent));
-    setMenuOpen(false);
-  };
+  const whatsappHref = `${siteLinks.whatsapp}?text=${encodeURIComponent(whatsappMessage)}`;
 
   return (
     <header className="site-header sticky top-0 z-40 w-full border-b border-border/70 bg-background/85 backdrop-blur-xl">
@@ -65,9 +62,9 @@ export function SiteHeader() {
           >
             Projects
           </Link>
-          <Button variant="ghost" size="sm" onClick={askAssistant} className="nav-link">
-            Ask AI
-          </Button>
+          <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="nav-link">
+            WhatsApp
+          </a>
           <Link
             to="/contact"
             className={`nav-link ${activeSection === "contact" ? "nav-link-active" : ""}`}
@@ -129,14 +126,16 @@ export function SiteHeader() {
             Projects
             <ArrowDownRight aria-hidden="true" />
           </Link>
-          <Button
-            variant="ghost"
-            onClick={askAssistant}
-            className="mobile-nav-link justify-between px-0"
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMenuOpen(false)}
+            className="mobile-nav-link"
           >
-            Ask AI
+            WhatsApp
             <ArrowDownRight aria-hidden="true" />
-          </Button>
+          </a>
           <Link to="/contact" onClick={() => setMenuOpen(false)} className="mobile-nav-link">
             Contact
             <ArrowDownRight aria-hidden="true" />
