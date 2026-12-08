@@ -808,3 +808,18 @@ body,
     transition: none;
   }
 }
+
+.enterprise-stat {
+  flex: none;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  min-width: 6.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.9rem;
+  background: oklch(var(--glow) / 8%);
+}
+.enterprise-stat .stat-value {
+  font-size: 2rem;
+}

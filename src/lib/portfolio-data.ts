@@ -565,3 +565,43 @@ export const assistantSuggestions = [
 ];
 
 export const assistantContext = `Arnold Roy is an AI Automation Engineer, AI Backend Developer and AI Agents Builder based in Nairobi, Kenya. Availability: ${"Remote, freelance, full-time and UAE relocation"}. AI & Automation Experience: AI Backend Developer (Independent Project-Based Work, Jun 2026 – Dec 2026: 6 REST APIs with Python and FastAPI, authentication and 3 role-based authorization systems with Supabase, LLM/RAG/AI agent workflows, 16 automated evaluation test cases) and AI Automation & Integration Consultant (Freelance, Nairobi, Kenya, Oct 2025 – Jun 2026: 10+ third-party APIs in n8n, OpenAI and LangChain workflows, reduced client onboarding time by over 40%, reusable automation templates). Awards: SWVL Mavericks Award from SWVL Global Holdings (swvl.com) for Enterprise Sales Automation, increasing B2B corporate mobility sales through automated qualification, CRM workflows, and follow-ups. Earlier background: business development, sales, customer engagement and operations at Safaricom and Sendy. Degree: Bachelor's in Business Management, University of Sunderland (2013). Skills: ${"OpenAI, Claude, Gemini, LangChain, RAG, n8n, Make.com, Zapier, Python, JavaScript, FastAPI, Supabase, React, REST APIs, webhooks, OAuth, WhatsApp Business API, HubSpot, Salesforce, Google Sheets, Gmail, Slack"}. Portfolio projects are demonstrations, not client deliveries: WhatsApp support agent, lead generation and CRM automation, voice receptionist, appointment booking agent, email automation, business reporting assistant, e-commerce order agent, website chatbot. Contact: ${"hello@arnoldroyai.com"}.`;
+
+// Enterprise engagements. Outcomes are the headline results reported for each engagement;
+// add your own role and any further verified detail in `role` and `details` before publishing more.
+export interface EnterpriseProject {
+  slug: string;
+  client: string;
+  title: string;
+  outcomeValue: string;
+  outcomeLabel: string;
+  problem: string;
+  solution: string;
+  technologies: string[];
+}
+
+export const enterpriseProjects: EnterpriseProject[] = [
+  {
+    slug: "pwani-order-entry",
+    client: "Pwani",
+    title: "Faster order entry through workflow automation",
+    outcomeValue: "3x",
+    outcomeLabel: "faster order entry",
+    problem:
+      "Order entry depended on manual processing, which limited how quickly incoming orders could be captured and handled.",
+    solution:
+      "Workflow automation streamlined how orders are processed, replacing repeated manual steps with an automated flow.",
+    technologies: ["Workflow automation", "Order processing", "Data automation"],
+  },
+  {
+    slug: "kenchic-productivity",
+    client: "Kenchic",
+    title: "Doubling productivity without doubling headcount",
+    outcomeValue: "2x",
+    outcomeLabel: "productivity, same headcount",
+    problem:
+      "Manual data workflows tied output to staffing, so handling more work meant hiring more people.",
+    solution:
+      "Manual data workflows were automated so the existing team could take on a much larger workload.",
+    technologies: ["Workflow automation", "Data automation", "Process improvement"],
+  },
+];

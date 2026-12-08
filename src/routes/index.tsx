@@ -14,6 +14,7 @@ import {
   awards,
   certifications,
   education,
+  enterpriseProjects,
   experience,
   heroBadges,
   projects,
@@ -278,6 +279,56 @@ function Index() {
                 View all {projects.length} projects <ArrowUpRight aria-hidden="true" />
               </Link>
             </Button>
+          </Reveal>
+        </div>
+      </section>
+
+      <section id="enterprise" className="page-section">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Enterprise portfolio"
+              title="Automation for established businesses."
+              detail="Real engagements with Kenyan companies, shown as problem, solution and result."
+            />
+            <div className="grid gap-6 lg:grid-cols-2">
+              {enterpriseProjects.map((project) => (
+                <article key={project.slug} className="surface-card enterprise-card">
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <p className="section-eyebrow">{project.client}</p>
+                      <h3 className="mt-2 text-xl font-semibold">{project.title}</h3>
+                    </div>
+                    <div
+                      className="enterprise-stat"
+                      aria-label={`${project.outcomeValue} ${project.outcomeLabel}`}
+                    >
+                      <span className="stat-value">{project.outcomeValue}</span>
+                      <span className="text-xs text-muted-foreground">{project.outcomeLabel}</span>
+                    </div>
+                  </div>
+                  <dl className="mt-6 grid gap-5">
+                    <div>
+                      <dt className="stack-group-title">Problem</dt>
+                      <dd className="text-sm leading-6 text-muted-foreground">{project.problem}</dd>
+                    </div>
+                    <div>
+                      <dt className="stack-group-title">Solution</dt>
+                      <dd className="text-sm leading-6 text-muted-foreground">
+                        {project.solution}
+                      </dd>
+                    </div>
+                  </dl>
+                  <div className="mt-6 flex flex-wrap gap-2" aria-label="Technologies">
+                    {project.technologies.map((t) => (
+                      <span key={t} className="tech-chip">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </article>
+              ))}
+            </div>
           </Reveal>
         </div>
       </section>
