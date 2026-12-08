@@ -135,14 +135,14 @@ function ProjectDetail() {
         ) : null}
 
         <div className="mt-10 flex flex-wrap gap-3">
-          {isEnterprise ? null : project.demoUrl ? (
+          {project.demoUrl ? (
             <Button asChild>
               <a href={project.demoUrl}>
                 Live demo <ArrowUpRight aria-hidden="true" />
               </a>
             </Button>
           ) : (
-            <Button disabled>Live demo not available yet</Button>
+            <Button disabled>Live demo coming soon</Button>
           )}
           {isEnterprise ? null : project.githubUrl ? (
             <Button asChild variant="outline">
