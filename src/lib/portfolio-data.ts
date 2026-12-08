@@ -18,7 +18,12 @@ export const availability = "Remote · Freelance · Full-time · UAE relocation"
 export const openAssistantEvent = "portfolio:open-assistant";
 
 export type ProjectCategory =
-  "AI Agents" | "n8n & Automation" | "API Integrations" | "Business Solutions" | "AI Chatbots";
+  | "AI Agents"
+  | "n8n & Automation"
+  | "API Integrations"
+  | "Business Solutions"
+  | "AI Chatbots"
+  | "Enterprise";
 
 export interface PortfolioProject {
   slug: string;
@@ -29,7 +34,7 @@ export interface PortfolioProject {
   technologies: string[];
   cover: string;
   coverAlt: string;
-  status: "Portfolio demonstration";
+  status: "Portfolio demonstration" | "Enterprise engagement";
   githubUrl: string | null;
   demoUrl: string | null;
   problem: string;
@@ -46,6 +51,7 @@ export const projectCategories: ("All" | ProjectCategory)[] = [
   "API Integrations",
   "Business Solutions",
   "AI Chatbots",
+  "Enterprise",
 ];
 
 export const projects: PortfolioProject[] = [
@@ -337,6 +343,65 @@ export const projects: PortfolioProject[] = [
       "A safe handoff when information is missing",
     ],
   },
+  {
+    slug: "kenchic-order-automation",
+    title: "Kenchic Order Processing Automation",
+    category: ["Enterprise", "Business Solutions", "API Integrations"],
+    summary:
+      "Automated order intake for a leading poultry producer: orders from email, WhatsApp, notes and PDFs are read, checked and posted to the ERP without manual keying.",
+    description:
+      "An enterprise automation for Kenchic, a leading poultry producer trusted by households and institutions, that turns orders arriving in many formats into validated ERP entries around the clock.",
+    technologies: [
+      "AI document reading",
+      "ERP integration",
+      "Workflow automation",
+      "Business rules",
+      "Email",
+      "WhatsApp",
+    ],
+    cover: "/images/projects/kenchic-order-automation.svg",
+    coverAlt: "Workflow from order channels through order reading and business rules into the ERP",
+    status: "Enterprise engagement",
+    githubUrl: null,
+    demoUrl: null,
+    problem:
+      "As demand grew, so did the effort of receiving, processing and dispatching orders. Orders came in by email, WhatsApp, handwritten notes and scanned PDFs, sometimes as late as midnight. Clerks opened each message by hand, read the product codes, customer details and quantities, keyed them into the ERP, checked stock, flagged errors and coordinated with dispatch while deliveries were already rolling. A small slip in a SKU or quantity could cause delays and customer returns. Hiring more clerks, asking customers to order earlier and setting cutoff times helped a little, but the work still depended on too much manual processing.",
+    solution:
+      "The automation was connected to the existing order channels, so the sales team kept working exactly as before. Whether an order arrived as typed text, a scanned form, a photographed note or a PDF, it was read in real time and the key details were extracted: SKUs, customer information, delivery dates and quantities. Together with Kenchic's team, the ERP setup was adjusted to accept these inputs through automated workflows. Rules that clerks used to apply by hand, such as validating product codes, checking stock levels and tagging orders, now run inside the flow. Valid orders go straight into the ERP, and anything doubtful is flagged for a person to review.",
+    architecture: [
+      {
+        label: "Order channels",
+        detail:
+          "Email, WhatsApp, handwritten notes and scanned PDFs, unchanged for the sales team.",
+      },
+      {
+        label: "Order reading",
+        detail: "Extracts SKUs, customer details, delivery dates and quantities in real time.",
+      },
+      {
+        label: "Business rules",
+        detail: "Validates product codes, checks stock and tags each order.",
+      },
+      {
+        label: "ERP",
+        detail: "Receives valid orders directly; exceptions go to staff for review.",
+      },
+    ],
+    workflow: [
+      "An order arrives through one of the existing channels, at any hour.",
+      "The order is read and the key details are extracted, whatever the format.",
+      "Business rules validate the product codes, check stock and assign order tags.",
+      "Valid orders are posted straight into the ERP.",
+      "Orders with issues are flagged so a person can review them before dispatch.",
+    ],
+    benefits: [
+      "Faster order processing, with late-night data entry removed.",
+      "Fewer errors in SKUs and quantities, with the same controls as before.",
+      "No extra hiring needed to handle growing order volume.",
+      "Staff moved to distribution planning, distributor relationships and demand analysis.",
+      "Orders handled around the clock instead of waiting for the next shift.",
+    ],
+  },
 ];
 
 export const technologyGroups = [
@@ -577,6 +642,7 @@ export interface EnterpriseProject {
   problem: string;
   solution: string;
   technologies: string[];
+  projectSlug: string | null;
 }
 
 export const enterpriseProjects: EnterpriseProject[] = [
@@ -591,6 +657,7 @@ export const enterpriseProjects: EnterpriseProject[] = [
     solution:
       "Workflow automation streamlined how orders are processed, replacing repeated manual steps with an automated flow.",
     technologies: ["Workflow automation", "Order processing", "Data automation"],
+    projectSlug: null,
   },
   {
     slug: "kenchic-productivity",
@@ -603,5 +670,6 @@ export const enterpriseProjects: EnterpriseProject[] = [
     solution:
       "Manual data workflows were automated so the existing team could take on a much larger workload.",
     technologies: ["Workflow automation", "Data automation", "Process improvement"],
+    projectSlug: "kenchic-order-automation",
   },
 ];

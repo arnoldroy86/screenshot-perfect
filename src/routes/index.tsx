@@ -326,6 +326,13 @@ function Index() {
                       </span>
                     ))}
                   </div>
+                  {project.projectSlug ? (
+                    <Button asChild variant="outline" className="mt-6 w-fit gap-3">
+                      <Link to="/projects/$slug" params={{ slug: project.projectSlug }}>
+                        Read the full case <ArrowUpRight aria-hidden="true" />
+                      </Link>
+                    </Button>
+                  ) : null}
                 </article>
               ))}
             </div>

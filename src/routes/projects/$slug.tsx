@@ -45,6 +45,7 @@ function List({ items }: { items: string[] }) {
 
 function ProjectDetail() {
   const { project } = Route.useLoaderData();
+  const isEnterprise = project.status === "Enterprise engagement";
 
   return (
     <article className="page-section">
@@ -123,16 +124,18 @@ function ProjectDetail() {
           </div>
         </section>
 
-        <section className="surface-card mt-10">
-          <h2 className="text-xl font-semibold">Screenshots</h2>
-          <p className="mt-2 text-sm text-muted-foreground">
-            No screenshots yet. Add images to /public/images and list them in the project data when
-            the demonstration is built.
-          </p>
-        </section>
+        {!isEnterprise ? (
+          <section className="surface-card mt-10">
+            <h2 className="text-xl font-semibold">Screenshots</h2>
+            <p className="mt-2 text-sm text-muted-foreground">
+              No screenshots yet. Add images to /public/images and list them in the project data
+              when the demonstration is built.
+            </p>
+          </section>
+        ) : null}
 
         <div className="mt-10 flex flex-wrap gap-3">
-          {project.demoUrl ? (
+          {isEnterprise ? null : project.demoUrl ? (
             <Button asChild>
               <a href={project.demoUrl}>
                 Live demo <ArrowUpRight aria-hidden="true" />
@@ -141,7 +144,7 @@ function ProjectDetail() {
           ) : (
             <Button disabled>Live demo not available yet</Button>
           )}
-          {project.githubUrl ? (
+          {isEnterprise ? null : project.githubUrl ? (
             <Button asChild variant="outline">
               <a href={project.githubUrl}>
                 GitHub repository <ArrowUpRight aria-hidden="true" />
