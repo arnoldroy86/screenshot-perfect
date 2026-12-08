@@ -402,6 +402,64 @@ export const projects: PortfolioProject[] = [
       "Orders handled around the clock instead of waiting for the next shift.",
     ],
   },
+  {
+    slug: "pwani-order-automation",
+    title: "Pwani Oil Order Processing Automation",
+    category: ["Enterprise", "Business Solutions", "API Integrations"],
+    summary:
+      "Automated order intake for one of Kenya's best-known consumer goods producers: orders from email, scans and WhatsApp are read, checked and routed into the ERP, with order entry three times faster.",
+    description:
+      "An enterprise automation for Pwani Oil Products, the Kenyan maker of brands such as Freshfri, Salit and Detrex, that turns orders arriving in many formats into clean ERP entries around the clock.",
+    technologies: [
+      "AI document reading",
+      "ERP integration",
+      "Workflow automation",
+      "Business rules",
+      "Email",
+      "WhatsApp",
+    ],
+    cover: "/images/projects/pwani-order-automation.svg",
+    coverAlt: "Workflow from order channels through order reading and business rules into the ERP",
+    status: "Enterprise engagement",
+    githubUrl: null,
+    demoUrl: null,
+    problem:
+      "Demand from wholesalers, retailers and institutions kept growing, and order volumes grew with it. Orders streamed in by email, scanned documents and WhatsApp, some late into the night. Every message had to be opened by hand, its often unclear format interpreted, and the SKUs and customer details typed into the ERP. The process was slow and error-prone, and one wrong digit or missed item could mean a delayed shipment, a wrong dispatch and an unhappy customer. Adding data clerks, setting internal deadlines and asking customers to tidy up their order formats helped the team cope with the daily rush, but did not remove the underlying problem.",
+    solution:
+      "Customers did not have to change how they send orders. The automation was connected to the existing inboxes and order channels, and whether a distributor sent a typed list, a blurry photo or a scanned PDF, it was read and the key data extracted in real time: SKUs, quantities and delivery instructions. It was then integrated with the ERP and set up with workflows that mirror the company's business rules: checking product availability, validating order formats, flagging incomplete entries and routing clean orders straight into the system.",
+    architecture: [
+      {
+        label: "Order channels",
+        detail: "Email, scanned documents and WhatsApp, unchanged for customers.",
+      },
+      {
+        label: "Order reading",
+        detail: "Extracts SKUs, quantities and delivery instructions in real time.",
+      },
+      {
+        label: "Business rules",
+        detail: "Checks availability, validates formats and flags incomplete entries.",
+      },
+      {
+        label: "ERP",
+        detail: "Receives clean orders directly; incomplete ones are held for review.",
+      },
+    ],
+    workflow: [
+      "An order arrives through an existing channel, at any hour.",
+      "The message, photo or scan is read and the order details are extracted.",
+      "Business rules check product availability and validate the order format.",
+      "Clean orders are routed directly into the ERP.",
+      "Incomplete entries are flagged so staff can resolve them.",
+    ],
+    benefits: [
+      "Order entry three times faster.",
+      "Far fewer data errors, and manual entry almost eliminated.",
+      "No need to keep adding clerks as volumes grow.",
+      "Operations time freed for logistics strategy, distributor engagement and inventory optimisation.",
+      "Orders processed around the clock, however they arrive.",
+    ],
+  },
 ];
 
 export const technologyGroups = [
@@ -648,7 +706,7 @@ export interface EnterpriseProject {
 export const enterpriseProjects: EnterpriseProject[] = [
   {
     slug: "pwani-order-entry",
-    client: "Pwani",
+    client: "Pwani Oil",
     title: "Faster order entry through workflow automation",
     outcomeValue: "3x",
     outcomeLabel: "faster order entry",
@@ -657,7 +715,7 @@ export const enterpriseProjects: EnterpriseProject[] = [
     solution:
       "Workflow automation streamlined how orders are processed, replacing repeated manual steps with an automated flow.",
     technologies: ["Workflow automation", "Order processing", "Data automation"],
-    projectSlug: null,
+    projectSlug: "pwani-order-automation",
   },
   {
     slug: "kenchic-productivity",
