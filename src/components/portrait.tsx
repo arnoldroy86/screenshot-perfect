@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import { profileImage } from "@/lib/portfolio-data";
 
-// Shows /public/images/arnold-roy-profile.png; falls back to a monogram if the file is missing.
+// Shows /public/images/arnold-roy-profile.jpg; falls back to a monogram if the file is missing.
 export function Portrait() {
   const [missing, setMissing] = useState(false);
   return (
@@ -15,8 +15,8 @@ export function Portrait() {
         <img
           src={profileImage}
           alt="Portrait of Arnold Roy"
-          width={864}
-          height={1080}
+          width={1000}
+          height={1000}
           onError={() => setMissing(true)}
         />
       )}

@@ -12,7 +12,7 @@ export const siteLinks: {
   whatsapp: "https://wa.me/254740570038",
   cv: null, // e.g. "/Arnold_Roy_CV.pdf" after adding the file to /public
 };
-export const profileImage = "/images/arnold-roy-profile.png";
+export const profileImage = "/images/arnold-roy-profile.jpg";
 export const heroBadges = ["Python", "n8n", "Make", "OpenAI API", "REST APIs", "AI Agents"];
 export const availability = "Remote · Freelance · Full-time · UAE relocation";
 export const whatsappMessage =
