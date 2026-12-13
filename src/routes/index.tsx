@@ -266,6 +266,25 @@ function Index() {
         </div>
       </section>
 
+      <section id="web-apps" className="page-section">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Web application development"
+              title="Web applications for growing businesses."
+              detail="Platforms and product sites I have developed, each with its live site."
+            />
+            <div className="grid gap-6">
+              {projects
+                .filter((project) => project.status === "Web application")
+                .map((project) => (
+                  <ProjectCard key={project.slug} project={project} layout="horizontal" />
+                ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       <section id="approach" className="page-section">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <Reveal>
@@ -438,7 +457,7 @@ function TestimonialCarousel() {
   );
 }
 
-type Portfolio = "independent" | "enterprise";
+type Portfolio = "independent" | "enterprise" | "webapp";
 
 function PortfolioShowcase() {
   const [portfolio, setPortfolio] = useState<Portfolio>("independent");
@@ -446,23 +465,31 @@ function PortfolioShowcase() {
   const options: { id: Portfolio; label: string }[] = [
     { id: "independent", label: "Independent AI portfolio projects" },
     { id: "enterprise", label: "Enterprise portfolio projects" },
+    { id: "webapp", label: "Web application projects" },
   ];
+  const webApps = projects.filter((project) => project.status === "Web application");
+  const copy = {
+    independent: {
+      eyebrow: "AI automation projects",
+      title: "Portfolio demonstrations of what I can build.",
+      detail: "Each project is a demonstration or work in progress until verified.",
+    },
+    enterprise: {
+      eyebrow: "AI automation projects",
+      title: "Automation for established businesses.",
+      detail:
+        "Real engagements with established businesses, shown as problem, solution and result.",
+    },
+    webapp: {
+      eyebrow: "Web application development",
+      title: "Web applications for growing businesses.",
+      detail: "Platforms and product sites I have developed, each with its live site.",
+    },
+  }[portfolio];
 
   return (
     <>
-      <SectionHeading
-        eyebrow="AI automation projects"
-        title={
-          portfolio === "independent"
-            ? "Portfolio demonstrations of what I can build."
-            : "Automation for established businesses."
-        }
-        detail={
-          portfolio === "independent"
-            ? "Each project is a demonstration or work in progress until verified."
-            : "Real engagements with established businesses, shown as problem, solution and result."
-        }
-      />
+      <SectionHeading eyebrow={copy.eyebrow} title={copy.title} detail={copy.detail} />
       <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Choose a portfolio">
         {options.map((option) => (
           <button
@@ -483,9 +510,13 @@ function PortfolioShowcase() {
               .map((project) => (
                 <ProjectCard key={project.slug} project={project} layout="horizontal" />
               ))
-          : enterpriseProjects.map((project) => (
-              <EnterpriseCard key={project.slug} project={project} />
-            ))}
+          : portfolio === "enterprise"
+            ? enterpriseProjects.map((project) => (
+                <EnterpriseCard key={project.slug} project={project} />
+              ))
+            : webApps.map((project) => (
+                <ProjectCard key={project.slug} project={project} layout="horizontal" />
+              ))}
       </div>
       <Button asChild size="lg" className="mt-8">
         <Link to="/projects">

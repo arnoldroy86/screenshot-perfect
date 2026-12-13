@@ -24,7 +24,8 @@ export type ProjectCategory =
   | "API Integrations"
   | "Business Solutions"
   | "AI Chatbots"
-  | "Enterprise";
+  | "Enterprise"
+  | "Web Application";
 
 export interface PortfolioProject {
   slug: string;
@@ -35,7 +36,7 @@ export interface PortfolioProject {
   technologies: string[];
   cover: string;
   coverAlt: string;
-  status: "Portfolio demonstration" | "Enterprise engagement";
+  status: "Portfolio demonstration" | "Enterprise engagement" | "Web application";
   githubUrl: string | null;
   demoUrl: string | null;
   problem: string;
@@ -53,6 +54,7 @@ export const projectCategories: ("All" | ProjectCategory)[] = [
   "Business Solutions",
   "AI Chatbots",
   "Enterprise",
+  "Web Application",
 ];
 
 export const projects: PortfolioProject[] = [
@@ -459,6 +461,124 @@ export const projects: PortfolioProject[] = [
       "No need to keep adding clerks as volumes grow.",
       "Operations time freed for logistics strategy, distributor engagement and inventory optimisation.",
       "Orders processed around the clock, however they arrive.",
+    ],
+  },
+  {
+    slug: "ontrip-web-app",
+    title: "Ontrip: Business Travel & Expense Platform",
+    category: ["Web Application", "Business Solutions"],
+    summary:
+      "A web application for booking business travel, managing expenses and controlling company spend in one place.",
+    description:
+      "Web application development for Ontrip (ontriphq.com), a platform that brings corporate travel booking, expense management, virtual and corporate cards and finance controls together in one place.",
+    technologies: [
+      "Web application",
+      "Travel booking",
+      "Expense management",
+      "Corporate cards",
+      "Approval workflows",
+      "Role-based access",
+    ],
+    cover: "/images/web-apps/ontrip.jpg",
+    coverAlt:
+      "Ontrip homepage showing the business travel and expenses platform with a travel spend dashboard and corporate card",
+    status: "Web application",
+    githubUrl: null,
+    demoUrl: "https://www.ontriphq.com",
+    problem:
+      "Companies often run travel bookings, receipts, card payments and approvals through separate tools and spreadsheets. Travelers are left with paperwork, travel managers struggle to enforce policy, and finance teams have no live view of spend and must reconcile receipts long after the trip.",
+    solution:
+      "A single web platform where employees book flights, hotels, cars and transfers, pay with controlled corporate or virtual cards, and capture receipts that are matched to card transactions, coded and sent for approval. Travel managers set policies, approval rules and spending limits, while finance sees spend in real time and gets clean data for accounting. Role-based access, audit trails and protected payments support governance, and the public site covers the platform, solutions for each team, pricing, contact and a get-started request.",
+    architecture: [
+      {
+        label: "Travel booking",
+        detail: "Flights, hotels, cars and transfers booked in one place within company policy.",
+      },
+      {
+        label: "Payments",
+        detail: "Virtual and corporate cards with spending limits and live transactions.",
+      },
+      {
+        label: "Expenses",
+        detail: "Receipts captured by mobile or email, matched to card transactions and coded.",
+      },
+      {
+        label: "Control and reporting",
+        detail: "Policies, approval workflows and real-time spend visibility for finance.",
+      },
+    ],
+    workflow: [
+      "An employee submits a trip request and the travel policy is applied automatically.",
+      "A manager approves the request in one step.",
+      "The booking is confirmed and paid with a controlled card.",
+      "Receipts are captured on mobile or by email and matched to the card transaction.",
+      "The expense is coded to the right project and cost center, and synced to accounting.",
+    ],
+    benefits: [
+      "One platform for travel, expenses, payments and approvals.",
+      "Travel policies applied automatically at the point of booking.",
+      "Less paperwork for travelers, with receipts matched for them.",
+      "Live visibility of company spend for finance and travel managers.",
+      "Role-based access and audit trails for stronger control.",
+    ],
+  },
+  {
+    slug: "ringa-web-app",
+    title: "Ringa: Cloud Business Phone System",
+    category: ["Web Application", "Business Solutions"],
+    summary:
+      "A web application that turns a business's existing phone number into a full business line with IVR, call routing and analytics.",
+    description:
+      "Web application development for Ringa (ringaphone.co), a cloud business phone system for African businesses that adds a greeting, IVR menu, smart call routing, recording and analytics to a company's current number.",
+    technologies: [
+      "Web application",
+      "Cloud PBX",
+      "IVR",
+      "Call routing",
+      "Call analytics",
+      "Mobile and desktop apps",
+    ],
+    cover: "/images/web-apps/ringa.jpg",
+    coverAlt:
+      "Ringa homepage showing the modern business phone system for Africa with the web and mobile apps",
+    status: "Web application",
+    githubUrl: null,
+    demoUrl: "https://www.ringaphone.co",
+    problem:
+      "Many businesses handle customer calls on scattered SIM cards and personal phones. Calls get missed, callers hear no greeting or menu, conversations are not recorded, and owners have no insight into how their team handles customers.",
+    solution:
+      "A cloud phone system that runs in the browser and on staff mobile phones, with no hardware to buy. A business signs up with the number it already uses, sets a welcome greeting, builds a Press 1, 2, 3 menu and routing rules visually, and calls then reach the right person wherever they are. Calls can be recorded and distributed across team members, and analytics show call volume, response time and staff activity. The public site explains features and use cases for retail, professionals, agencies, clinics, schools, hotels and more, with pricing, contact and sign-up pages.",
+    architecture: [
+      {
+        label: "Business number",
+        detail: "The company's existing number becomes a full business line.",
+      },
+      {
+        label: "Greeting and IVR",
+        detail: "A custom welcome message and Press 1, 2, 3 menu built visually.",
+      },
+      {
+        label: "Call routing",
+        detail: "Calls sent to available staff and distributed across the team.",
+      },
+      {
+        label: "Apps and analytics",
+        detail: "Mobile and desktop apps, call recording and performance analytics.",
+      },
+    ],
+    workflow: [
+      "A business signs up with its current phone number.",
+      "It records a greeting and configures the IVR menu and call routing.",
+      "A customer calls and hears the greeting and menu.",
+      "The call is routed to the right team member on mobile or desktop.",
+      "Calls are recorded and tracked in analytics for review.",
+    ],
+    benefits: [
+      "No missed customer calls, thanks to routing and missed-call alerts.",
+      "A more professional image from the first ring.",
+      "Faster response times, with calls reaching the right person.",
+      "Team members can take calls from anywhere on mobile or desktop.",
+      "One system replaces multiple SIM cards and scattered lines.",
     ],
   },
 ];

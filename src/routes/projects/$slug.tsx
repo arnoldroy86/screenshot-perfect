@@ -45,7 +45,8 @@ function List({ items }: { items: string[] }) {
 
 function ProjectDetail() {
   const { project } = Route.useLoaderData();
-  const isEnterprise = project.status === "Enterprise engagement";
+  const isEnterprise = project.status !== "Portfolio demonstration";
+  const isWebApp = project.status === "Web application";
 
   return (
     <article className="page-section">
@@ -138,7 +139,7 @@ function ProjectDetail() {
           {project.demoUrl ? (
             <Button asChild>
               <a href={project.demoUrl}>
-                Live demo <ArrowUpRight aria-hidden="true" />
+                {isWebApp ? "Visit live site" : "Live demo"} <ArrowUpRight aria-hidden="true" />
               </a>
             </Button>
           ) : (

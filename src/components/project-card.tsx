@@ -15,7 +15,13 @@ export function ProjectCard({
   const isHorizontal = layout === "horizontal";
 
   return (
-    <article className={cn("project-card group", isHorizontal && "project-card-horizontal")}>
+    <article
+      className={cn(
+        "project-card group",
+        isHorizontal && "project-card-horizontal",
+        project.status === "Web application" && "web-app-card",
+      )}
+    >
       <Link
         to="/projects/$slug"
         params={{ slug: project.slug }}

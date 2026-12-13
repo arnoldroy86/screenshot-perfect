@@ -914,3 +914,16 @@ body,
     transform: none;
   }
 }
+
+.web-app-card .project-card-image-link {
+  background: #fff;
+}
+@media (min-width: 768px) {
+  .web-app-card.project-card-horizontal .project-card-image-link {
+    width: clamp(20rem, 42%, 30rem);
+    min-height: 15rem;
+  }
+  .web-app-card.project-card-horizontal .project-card-image {
+    object-fit: contain;
+  }
+}

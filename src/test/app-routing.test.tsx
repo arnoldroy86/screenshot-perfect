@@ -18,6 +18,6 @@ describe("App routing", () => {
 
   it("gives every project a cover image and unique slug", () => {
     expect(new Set(projects.map((p) => p.slug)).size).toBe(projects.length);
-    expect(projects.every((p) => p.cover.startsWith("/images/projects/"))).toBe(true);
+    expect(projects.every((p) => p.cover.startsWith("/images/"))).toBe(true);
   });
 });
