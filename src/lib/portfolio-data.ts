@@ -581,6 +581,65 @@ export const projects: PortfolioProject[] = [
       "One system replaces multiple SIM cards and scattered lines.",
     ],
   },
+  {
+    slug: "tillopay-web-app",
+    title: "Tillopay: Payment Reconciliation Platform",
+    category: ["Web Application", "Business Solutions"],
+    summary:
+      "A web application that tracks and reconciles M-Pesa and bank payments in real time across branches and stations.",
+    description:
+      "Web application development for Tillopay (tillopay.com), a platform for African businesses that automates M-Pesa and bank payment tracking and reconciliation across all branches and stations.",
+    technologies: [
+      "Web application",
+      "M-Pesa",
+      "Bank payments",
+      "Payment reconciliation",
+      "Real-time dashboard",
+      "Multi-branch",
+    ],
+    cover: "/images/web-apps/tillopay.jpg",
+    coverAlt: "Tillopay homepage showing a transactions dashboard with matched M-Pesa payments",
+    status: "Web application",
+    githubUrl: null,
+    demoUrl: "https://tillopay.com",
+    problem:
+      "Businesses that collect payments through M-Pesa tills and bank transfers, often across several branches or stations, end up reconciling by hand. Staff scroll through statements, match receipts to sales and chase payments that do not line up, which is slow, easy to get wrong and leaves owners without a clear daily picture of what has actually been paid.",
+    solution:
+      "A web platform that picks up payments as they arrive and shows them in one transactions view with the receipt reference, payer, channel, amount, status and date. Payments are matched automatically, the dashboard shows total volume, matched volume and the match rate, and anything that does not match is flagged for follow-up. Staff can search by receipt, phone number or payer, and managers see every branch and station in one place. The public site explains how it works, pricing and contact, with free sign-up and a demo request.",
+    architecture: [
+      {
+        label: "Payment channels",
+        detail: "M-Pesa tills and bank payments collected from every branch and station.",
+      },
+      {
+        label: "Real-time capture",
+        detail:
+          "Each payment recorded as it arrives, with receipt reference, payer, channel and amount.",
+      },
+      {
+        label: "Automatic matching",
+        detail: "Payments matched to what was expected, with unmatched items flagged.",
+      },
+      {
+        label: "Dashboard and search",
+        detail: "Totals, match rate and a searchable transactions view across all branches.",
+      },
+    ],
+    workflow: [
+      "A customer pays through an M-Pesa till or a bank channel.",
+      "The payment is captured in real time with its receipt reference, payer and amount.",
+      "It is matched against what the business expected to receive.",
+      "Matched payments are marked as such, and unmatched ones are flagged.",
+      "The team searches and reviews transactions while managers watch totals and match rate across branches.",
+    ],
+    benefits: [
+      "A live view of payments across every branch and station.",
+      "Far less manual matching of receipts and statements.",
+      "Unmatched payments flagged instead of going unnoticed.",
+      "M-Pesa and bank payments tracked together in one place.",
+      "Quick search by receipt, phone number or payer.",
+    ],
+  },
 ];
 
 export const technologyGroups = [

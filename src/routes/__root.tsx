@@ -84,17 +84,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Arnold Roy | AI Automation Engineer & AI Agents Builder" },
+      { title: "Arnold Roy | AI Automation & Full Stack Development" },
       {
         name: "description",
         content:
-          "Arnold Roy builds AI agents, business automations and connected systems. Based in Nairobi, available remote, freelance, full-time and for UAE relocation.",
+          "Arnold Roy builds AI automations, AI agents and full-stack web applications for businesses. Based in Nairobi, available remote, freelance, full-time and for UAE relocation.",
       },
       { name: "author", content: "Arnold Roy" },
-      { property: "og:title", content: "Arnold Roy | AI Automation Engineer & AI Agents Builder" },
+      { property: "og:title", content: "Arnold Roy | AI Automation & Full Stack Development" },
       {
         property: "og:description",
-        content: "AI agents, workflow automation and API integrations for businesses.",
+        content:
+          "AI automation, workflow automation and full-stack web applications for businesses.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

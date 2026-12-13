@@ -30,16 +30,16 @@ import {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Arnold Roy | AI Automation Engineer & AI Agents Builder" },
+      { title: "Arnold Roy | AI Automation & Full Stack Development" },
       {
         name: "description",
         content:
-          "AI agents, business automations and API integrations by Arnold Roy in Nairobi. Browse portfolio demonstrations and get in touch.",
+          "AI automation and full-stack web applications by Arnold Roy in Nairobi. Browse projects and get in touch.",
       },
-      { property: "og:title", content: "Arnold Roy | AI Automation Engineer" },
+      { property: "og:title", content: "Arnold Roy | AI Automation & Full Stack Development" },
       {
         property: "og:description",
-        content: "AI agents, workflow automation and connected business systems.",
+        content: "AI automation, workflow automation and full-stack web applications.",
       },
     ],
   }),
@@ -69,14 +69,15 @@ function Index() {
               Arnold Roy
             </motion.h1>
             <motion.p {...fade(0.16)} className="hero-role">
-              AI Automation Engineer · AI Agents Builder
+              AI Automation · Full Stack Development
             </motion.p>
             <motion.p
               {...fade(0.24)}
               className="mt-6 max-w-xl text-lg leading-8 text-muted-foreground"
             >
-              I build AI-powered business systems, AI agents and workflow automations that connect
-              your tools, eliminate manual processes and help your business operate smarter.
+              I build AI-powered business systems, workflow automations and full-stack web
+              applications that connect your tools, eliminate manual processes and help your
+              business operate smarter.
             </motion.p>
             <motion.div {...fade(0.32)} className="mt-8 flex flex-wrap gap-3">
               <Button asChild size="lg">
@@ -249,23 +250,6 @@ function Index() {
         </div>
       </section>
 
-      <section id="enterprise" className="page-section">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <Reveal>
-            <SectionHeading
-              eyebrow="Enterprise portfolio"
-              title="Automation for established businesses."
-              detail="Real engagements with established businesses, shown as problem, solution and result."
-            />
-            <div className="grid gap-6">
-              {enterpriseProjects.map((project) => (
-                <EnterpriseCard key={project.slug} project={project} />
-              ))}
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
       <section id="web-apps" className="page-section">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <Reveal>
@@ -280,6 +264,23 @@ function Index() {
                 .map((project) => (
                   <ProjectCard key={project.slug} project={project} layout="horizontal" />
                 ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section id="enterprise" className="page-section">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Enterprise portfolio"
+              title="Automation for established businesses."
+              detail="Real engagements with established businesses, shown as problem, solution and result."
+            />
+            <div className="grid gap-6">
+              {enterpriseProjects.map((project) => (
+                <EnterpriseCard key={project.slug} project={project} />
+              ))}
             </div>
           </Reveal>
         </div>
@@ -464,8 +465,8 @@ function PortfolioShowcase() {
   const independent = projects.filter((project) => project.status === "Portfolio demonstration");
   const options: { id: Portfolio; label: string }[] = [
     { id: "independent", label: "Independent AI portfolio projects" },
-    { id: "enterprise", label: "Enterprise portfolio projects" },
     { id: "webapp", label: "Web application projects" },
+    { id: "enterprise", label: "Enterprise portfolio projects" },
   ];
   const webApps = projects.filter((project) => project.status === "Web application");
   const copy = {
