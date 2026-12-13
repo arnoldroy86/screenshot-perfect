@@ -9,7 +9,7 @@ export const siteLinks: {
 } = {
   linkedin: null,
   github: null,
-  whatsapp: "https://wa.me/254740570038",
+  whatsapp: "https://wa.me/97156755342",
   cv: null, // e.g. "/Arnold_Roy_CV.pdf" after adding the file to /public
 };
 export const profileImage = "/images/arnold-roy-profile.jpg";
