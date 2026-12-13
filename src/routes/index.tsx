@@ -7,6 +7,7 @@ import { ContactForm } from "@/components/contact-form";
 import { EnterpriseCard } from "@/components/enterprise-card";
 import { Portrait } from "@/components/portrait";
 import { SectionHeading } from "@/components/portfolio-layout";
+import { ToolChip } from "@/components/tool-chip";
 import { ProjectCard } from "@/components/project-card";
 import { Reveal } from "@/components/reveal";
 import { Button } from "@/components/ui/button";
@@ -167,9 +168,7 @@ function Index() {
                   <h3 className="stack-group-title">{group.title}</h3>
                   <div className="flex flex-wrap gap-2">
                     {group.items.map((item) => (
-                      <span key={item} className="tech-chip">
-                        {item}
-                      </span>
+                      <ToolChip key={item} name={item} />
                     ))}
                   </div>
                 </div>

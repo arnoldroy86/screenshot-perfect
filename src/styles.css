@@ -867,3 +867,50 @@ body,
     transition: none;
   }
 }
+
+.tool-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.35rem 0.8rem 0.35rem 0.35rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  font-size: 0.85rem;
+  background: color-mix(in oklab, var(--color-card) 70%, transparent);
+  transition:
+    border-color 0.2s,
+    transform 0.2s;
+}
+.tool-chip:hover {
+  border-color: oklch(var(--glow) / 55%);
+  transform: translateY(-1px);
+}
+.tool-logo {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 0.5rem;
+  background: #fff;
+}
+.tool-logo svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+.tool-logo-generic {
+  background: oklch(var(--glow) / 14%);
+  color: var(--color-primary);
+}
+.tool-logo-generic svg {
+  width: 1rem;
+  height: 1rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tool-chip {
+    transition: none;
+  }
+  .tool-chip:hover {
+    transform: none;
+  }
+}
