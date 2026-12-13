@@ -188,18 +188,17 @@
   gap: 0.65rem;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.05rem;
+  font-size: 1.3rem;
+  line-height: 1.5;
 }
-.wordmark-mark {
-  display: grid;
-  place-items: center;
-  width: 2.1rem;
-  height: 2.1rem;
-  border-radius: 0.6rem;
-  border: 1px solid var(--color-primary);
-  color: var(--color-primary);
-  font-size: 0.8rem;
-  background: oklch(var(--glow) / 10%);
+.wordmark-logo {
+  /* Logo height matches the wordmark's line height; change --logo-size to resize. */
+  --logo-size: 2rem;
+  flex: none;
+  width: var(--logo-size);
+  height: var(--logo-size);
+  border-radius: 999px;
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 .nav-link {
   font-size: 0.9rem;

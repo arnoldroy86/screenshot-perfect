@@ -38,9 +38,7 @@ export function SiteHeader() {
     <header className="site-header sticky top-0 z-40 w-full border-b border-border/70 bg-background/85 backdrop-blur-xl">
       <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
         <Link to="/" className="site-wordmark shrink-0" aria-label="Arnold Roy home">
-          <span className="wordmark-mark" aria-hidden="true">
-            AR
-          </span>
+          <img className="wordmark-logo" src="/images/ar-logo.png" alt="" width={40} height={40} />
           <span>
             Arnold Roy <span className="text-primary">AI</span>
           </span>
@@ -155,9 +153,13 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr] md:py-16">
         <div>
           <Link to="/" className="site-wordmark" aria-label="Arnold Roy home">
-            <span className="wordmark-mark" aria-hidden="true">
-              AR
-            </span>
+            <img
+              className="wordmark-logo"
+              src="/images/ar-logo.png"
+              alt=""
+              width={40}
+              height={40}
+            />
             <span>
               Arnold Roy <span className="text-primary">AI</span>
             </span>
