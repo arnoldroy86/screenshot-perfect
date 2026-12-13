@@ -122,12 +122,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-theme="light" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
             __html:
-              'try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}',
+              'try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}',
           }}
         />
         <HeadContent />
@@ -152,7 +152,7 @@ function RootComponent() {
       </main>
       <SiteFooter />
       <WhatsAppButton />
-      <Toaster theme="dark" />
+      <Toaster theme="light" />
     </QueryClientProvider>
   );
 }

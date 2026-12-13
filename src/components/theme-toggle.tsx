@@ -6,10 +6,10 @@ import { Button } from "@/components/ui/button";
 type Theme = "dark" | "light";
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>("dark");
+  const [theme, setTheme] = useState<Theme>("light");
 
   useEffect(() => {
-    setTheme(document.documentElement.dataset["theme"] === "light" ? "light" : "dark");
+    setTheme(document.documentElement.dataset["theme"] === "dark" ? "dark" : "light");
   }, []);
 
   function toggle() {
