@@ -927,21 +927,15 @@ body,
   }
 }
 
-.booking-grid {
-  display: grid;
-  gap: 1.5rem;
-}
-@media (min-width: 640px) {
-  .booking-grid {
-    grid-template-columns: auto 1fr;
-  }
+.cal-embed {
+  min-height: 38rem;
+  height: 38rem;
+  border-radius: 0.9rem;
+  overflow: hidden;
 }
 .booking-placeholder {
-  width: 17.5rem;
-  height: 18rem;
+  width: 100%;
+  height: 100%;
   border-radius: 0.9rem;
   background: var(--color-secondary);
-}
-.booking-calendar {
-  --cell-size: 2.4rem;
 }
