@@ -14,8 +14,6 @@ import { Button } from "@/components/ui/button";
 import {
   approachSteps,
   awards,
-  certifications,
-  education,
   enterpriseProjects,
   experience,
   heroBadges,
@@ -312,40 +310,9 @@ function Index() {
             <SectionHeading
               eyebrow="Testimonials"
               title="What people say."
-              detail="These are sample entries to show the layout. Replace them with real endorsements."
+              detail="Feedback from people I have built automations for."
             />
             <TestimonialCarousel />
-          </Reveal>
-        </div>
-      </section>
-
-      <section id="education" className="page-section">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <Reveal>
-            <SectionHeading
-              eyebrow="Education and certifications"
-              title="Where I studied and what I’m learning."
-            />
-            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-              <div className="surface-card md:col-span-2 lg:col-span-4">
-                <h3 className="text-xl font-semibold">{education.degree}</h3>
-                <p className="mt-2 text-primary">{education.school}</p>
-                <p className="mt-1 text-sm text-muted-foreground">{education.year}</p>
-              </div>
-              {certifications.map((cert) => (
-                <div key={cert.title} className="surface-card">
-                  <h3 className="font-semibold">{cert.title}</h3>
-                  <p className="mt-2 text-sm text-muted-foreground">
-                    {cert.earned ? "Completed" : `${cert.area}. No credential listed yet.`}
-                  </p>
-                  {cert.earned && cert.url ? (
-                    <a href={cert.url} className="footer-link mt-3">
-                      View credential <ArrowUpRight aria-hidden="true" />
-                    </a>
-                  ) : null}
-                </div>
-              ))}
-            </div>
           </Reveal>
         </div>
       </section>
@@ -451,8 +418,6 @@ function TestimonialCarousel() {
             className={`h-2 rounded-full transition-all ${i === index ? "w-8 bg-primary" : "w-2 bg-muted-foreground/40"}`}
           />
         ))}
-        <Check className="ml-auto size-4 text-muted-foreground" aria-hidden="true" />
-        <span className="text-xs text-muted-foreground">Sample content</span>
       </div>
     </div>
   );

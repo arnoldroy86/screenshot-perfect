@@ -786,39 +786,23 @@ export const transferableSkills = [
 
 export const testimonials = [
   {
-    quote: "Sample testimonial: replace this with a real client message once you have one.",
-    name: "Sample client",
-    role: "Placeholder · not a real endorsement",
+    quote:
+      "Arnold played a key role in automating our travel and expense management workflows at OntripHQ. His AI integrations streamlined booking processes, expense tracking, and operational workflows, improving efficiency and reducing manual tasks. His technical expertise, problem solving skills, and understanding of business automation made him a valuable technology partner.",
+    name: "Ben B.",
+    role: "Co-founder, OntripHQ",
   },
   {
-    quote: "Sample testimonial: edit the `testimonials` list in src/lib/portfolio-data.ts.",
-    name: "Sample colleague",
-    role: "Placeholder · not a real endorsement",
+    quote:
+      "Arnold delivered an excellent recruitment automation solution that streamlined our resume screening and integrated seamlessly with our ERP system. The solution reduced manual HR workloads, improved applicant evaluation, and made candidate management more efficient. His technical expertise and understanding of business processes were exceptional.",
+    name: "Brenda W.",
+    role: "Human Resources, The Council of Governors",
   },
   {
-    quote: "Sample testimonial: add a name, role and quote, and the carousel updates itself.",
-    name: "Sample reference",
-    role: "Placeholder · not a real endorsement",
+    quote:
+      "Arnold delivered an effective AI powered visitor management solution that automated our entrance and visitor registration processes. The system improved visitor check in efficiency, integrated with our CRM, enhanced security, and reduced manual administrative work. His professionalism and ability to translate operational needs into practical automation solutions were outstanding.",
+    name: "Joy O.",
+    role: "Institute of Primate Research",
   },
-];
-
-export const education = {
-  degree: "Bachelor’s Degree in Business Management",
-  school: "University of Sunderland, United Kingdom",
-  year: "Graduated 2013",
-};
-
-// Add a credential URL and set earned: true only for certifications actually completed.
-export const certifications: {
-  title: string;
-  area: string;
-  earned: boolean;
-  url: string | null;
-}[] = [
-  { title: "AI automation", area: "Learning focus", earned: false, url: null },
-  { title: "AI agents", area: "Learning focus", earned: false, url: null },
-  { title: "API integration", area: "Learning focus", earned: false, url: null },
-  { title: "Programming", area: "Learning focus", earned: false, url: null },
 ];
 
 export interface AwardItem {

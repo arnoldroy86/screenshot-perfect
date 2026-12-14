@@ -39,9 +39,7 @@ export function SiteHeader() {
       <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
         <Link to="/" className="site-wordmark shrink-0" aria-label="Arnold Roy home">
           <img className="wordmark-logo" src="/images/ar-logo.png" alt="" width={40} height={40} />
-          <span>
-            Arnold Roy <span className="text-primary">AI</span>
-          </span>
+          <span>Arnold Roy</span>
         </Link>
 
         <nav className="hidden items-center gap-6 lg:flex" aria-label="Main navigation">
@@ -160,9 +158,7 @@ export function SiteFooter() {
               width={40}
               height={40}
             />
-            <span>
-              Arnold Roy <span className="text-primary">AI</span>
-            </span>
+            <span>Arnold Roy</span>
           </Link>
           <p className="mt-4 max-w-sm text-sm leading-6 text-muted-foreground">
             AI Automation · Full Stack Development. Building AI systems for a smarter, more
@@ -193,9 +189,6 @@ export function SiteFooter() {
             </Link>
             <a href="/#references" className="footer-link">
               References
-            </a>
-            <a href="/#education" className="footer-link">
-              Education
             </a>
             <a href="/#awards" className="footer-link">
               Awards
