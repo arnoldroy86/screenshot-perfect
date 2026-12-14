@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { ContactForm } from "@/components/contact-form";
+import { BookingCalendar } from "@/components/booking-calendar";
+import { ContactAside } from "@/components/contact-aside";
 import { SectionHeading } from "@/components/portfolio-layout";
 
 export const Route = createFileRoute("/contact")({
@@ -28,9 +29,12 @@ function ContactPage() {
         <SectionHeading
           eyebrow="Contact"
           title="Let’s build something smart together."
-          detail="Tell me about the process you want to automate and I’ll reply by email."
+          detail="Book a discovery call to talk through the process you want to automate."
         />
-        <ContactForm />
+        <div className="contact-form-wrap">
+          <BookingCalendar />
+          <ContactAside />
+        </div>
       </div>
     </div>
   );

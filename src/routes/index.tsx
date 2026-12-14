@@ -3,7 +3,8 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Award, Check, Download } from "lucide-react";
 import { useState } from "react";
 
-import { ContactForm } from "@/components/contact-form";
+import { BookingCalendar } from "@/components/booking-calendar";
+import { ContactAside } from "@/components/contact-aside";
 import { EnterpriseCard } from "@/components/enterprise-card";
 import { Portrait } from "@/components/portrait";
 import { SectionHeading } from "@/components/portfolio-layout";
@@ -388,9 +389,12 @@ function Index() {
             <SectionHeading
               eyebrow="Contact"
               title="Let’s build something smart together."
-              detail="Tell me about the process you want to automate and I’ll reply by email."
+              detail="Book a discovery call to talk through the process you want to automate."
             />
-            <ContactForm />
+            <div className="contact-form-wrap">
+              <BookingCalendar />
+              <ContactAside />
+            </div>
           </Reveal>
         </div>
       </section>

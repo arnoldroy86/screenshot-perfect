@@ -926,3 +926,22 @@ body,
     object-fit: contain;
   }
 }
+
+.booking-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+@media (min-width: 640px) {
+  .booking-grid {
+    grid-template-columns: auto 1fr;
+  }
+}
+.booking-placeholder {
+  width: 17.5rem;
+  height: 18rem;
+  border-radius: 0.9rem;
+  background: var(--color-secondary);
+}
+.booking-calendar {
+  --cell-size: 2.4rem;
+}

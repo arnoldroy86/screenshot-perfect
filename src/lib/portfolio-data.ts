@@ -892,3 +892,16 @@ export const enterpriseProjects: EnterpriseProject[] = [
     imageAlt: "Staff in hairnets and white coats sorting chickens on a processing line at Kenchic",
   },
 ];
+
+// Discovery-call availability. Times are in the time zone below; edit freely.
+// Nairobi (EAT) is UTC+3 all year with no daylight saving.
+export const bookingConfig = {
+  timeZoneLabel: "Nairobi time (EAT, UTC+3)",
+  utcOffsetHours: 3,
+  weekdays: [1, 2, 3, 4, 5], // 0 = Sunday ... 6 = Saturday
+  startHour: 9,
+  endHour: 17,
+  slotMinutes: 30,
+  daysAhead: 45,
+  noticeHours: 2,
+};
