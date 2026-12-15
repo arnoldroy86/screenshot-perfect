@@ -253,8 +253,8 @@ function Index() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <Reveal>
             <SectionHeading
-              eyebrow="Web application development"
-              title="Web applications for growing businesses."
+              eyebrow="Web applications"
+              title="Full-stack web applications development"
               detail="Platforms and product sites I have developed, each with its live site."
             />
             <div className="grid gap-6">
@@ -451,8 +451,8 @@ function PortfolioShowcase() {
         "Real engagements with established businesses, shown as problem, solution and result.",
     },
     webapp: {
-      eyebrow: "Web application development",
-      title: "Web applications for growing businesses.",
+      eyebrow: "Web applications",
+      title: "Full-stack web applications development",
       detail: "Platforms and product sites I have developed, each with its live site.",
     },
   }[portfolio];
