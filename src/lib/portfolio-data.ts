@@ -805,36 +805,6 @@ export const testimonials = [
   },
 ];
 
-export interface AwardItem {
-  title: string;
-  issuer: string;
-  issuerUrl: string;
-  image: string;
-  imageAlt: string;
-  summary: string;
-  companyOverview: string;
-  impact: string;
-  tags: string[];
-}
-
-export const awards: AwardItem[] = [
-  {
-    title: "SWVL Mavericks Award — Enterprise Sales Automation",
-    issuer: "SWVL Global Holdings",
-    issuerUrl: "https://www.swvl.com",
-    image: "/images/awards/swvl-mavericks-award.jpg",
-    imageAlt:
-      "Arnold Opiyo receiving the SWVL Mavericks award plaque from SWVL Global Holdings leadership",
-    summary:
-      "Awarded the SWVL Mavericks recognition by SWVL Global Holdings for implementing enterprise sales automation systems that streamlined B2B outreach, pipeline management, and corporate deal conversion.",
-    companyOverview:
-      "SWVL Global Holdings (swvl.com) is a global tech-enabled mass transit and enterprise mobility provider delivering managed corporate transportation (Mobility-as-a-Service) and fleet management software (SaaS) for businesses, schools, and transit agencies.",
-    impact:
-      "Automating prospect qualification, CRM pipeline tracking, and structured multi-touch follow-ups cut manual sales admin, shortened B2B enterprise response cycles, and enabled the team to scale outbound corporate shuttle deals and close more B2B accounts consistently.",
-    tags: ["Enterprise Sales Automation", "B2B Mobility", "CRM Workflows", "Pipeline Automation"],
-  },
-];
-
 export const projectTypes = [
   "AI agent",
   "Automation workflow",
